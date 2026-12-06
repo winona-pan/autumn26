@@ -1,4 +1,4 @@
-// ===== 衍金 期末：Ch10 選擇權市場的運作（Ch11–13 在 f_deriv2.js） =====
+// ===== 衍金 期末：Ch10 選擇權市場的運作（依講義前半部＋後半部；Ch11–13 在 f_deriv2.js） =====
 DATA.deriv.sections.push(
   { id:'ch10', t:'Ch10 選擇權市場的運作', cards: [
     { id:'f10a', t:'選擇權是什麼？和遠期、期貨差在哪', en:'Options vs. forwards and futures',
@@ -32,10 +32,10 @@ DATA.deriv.sections.push(
       life:'台指選擇權每一點 50 元，指數 20,000 點時一口代表 100 萬元的指數。',
       body:'<table class="tbl"><tr><th>標的</th><th>美國（課本）</th><th>台灣期交所</th></tr><tr><td>股票／ETF</td><td><b>100 股</b></td><td>股票選擇權 <b>2,000 股</b>；ETF <b>10,000 受益單位</b></td></tr><tr><td>外幣</td><td><b>10,000 單位</b>外幣</td><td>—</td></tr><tr><td>股價指數</td><td><b>$100 × 指數</b>；多為歐式、<b>現金結算</b></td><td>臺指選擇權 TXO：<b>NT$50 × 指數</b></td></tr><tr><td>期貨</td><td>配合期貨合約；期貨選擇權通常在期貨到期前不久到期</td><td>—</td></tr></table>',
       ex:'An exchange-traded stock option contract is normally for 100 shares, whereas an index option is typically $100 times the index and is cash-settled.' },
-    { id:'f10g', t:'合約規格與到期循環', en:'Specifications and expiration cycles',
-      plain:'一個選擇權由四件事決定：到期日、履約價、歐式或美式、買權或賣權。股票選擇權的到期月照循環排：當月、下個月，再加循環中的下兩個月。',
+    { id:'f10g', t:'合約規格：到期月份、到期日、履約價', en:'Specifications: expiration months, dates and strikes',
+      plain:'一個選擇權由四件事決定：到期日、履約價、歐式或美式、買權或賣權。美國股票選擇權照循環排到期月；台灣股票選擇權是 2 個近月＋1 個季月，臺指選擇權是 3 個近月＋2 個季月，再加週選擇權。履約價依股價高低有固定間距。',
       life:'就像公車班表：二月循環的車只在 2、5、8、11 月發車，但一定還有「這個月」和「下個月」兩班。',
-      body:'<ul><li>規格：<b>expiration date</b>、<b>strike price</b>、<b>European or American</b>、<b>call or put（option class）</b>。</li><li><b>Option class</b>：同一標的、同一種類（全部 call 或全部 put）；<b>option series</b>：同一 class 中，到期日和履約價都相同的選擇權。</li><li>到期循環：<b>January cycle 1、4、7、10 月</b>；<b>February cycle 2、5、8、11 月</b>；<b>March cycle 3、6、9、12 月</b>。</li><li>股票選擇權在任一時間可交易的到期月：<b>current month 當月、following month 下個月，以及循環中接下來的兩個月</b>。</li><li>例（二月循環）：<b>二月初 2、3、5、8</b>；二月到期後的<b>二月底 3、4、5、8</b>；<b>十一月初 11、12、2、5</b>；<b>十一月底 12、1、2、5</b>。</li><li>到期日通常是到期月的<b>第三個星期五</b>。</li></ul>',
+      body:'<ul><li>規格：<b>expiration date</b>、<b>strike price</b>、<b>European or American</b>、<b>call or put（option class）</b>。</li><li><b>Option class</b>：同一標的、同一種類（全部 call 或全部 put）；<b>option series</b>：同一 class 中，到期日和履約價都相同的選擇權。</li><li>到期循環：<b>January cycle 1、4、7、10 月</b>；<b>February cycle 2、5、8、11 月</b>；<b>March cycle 3、6、9、12 月</b>。</li><li>股票選擇權在任一時間可交易的到期月：<b>current month 當月、following month 下個月，以及循環中接下來的兩個月</b>。</li><li>例（二月循環）：<b>二月初 2、3、5、8</b>；二月到期後的<b>二月底 3、4、5、8</b>；<b>十一月初 11、12、2、5</b>；<b>十一月底 12、1、2、5</b>。</li><li>美國：到期日通常是到期月的<b>第三個星期五</b>。</li></ul><h5>台灣期交所</h5><ul><li><b>股票選擇權</b>：<b>2 個近月＋1 個季月</b>；到期日＝交割月份的<b>第 3 個星期三</b>。例：11/9 可交易 11、12、3 月；11/30（11 月已到期）可交易 12、1、3 月。</li><li><b>臺指選擇權 TXO 月契約</b>：<b>3 個近月＋2 個季月</b>（例：11 月時 11、12、1 月＋3、6 月）。</li><li><b>週選擇權</b>：每週加掛「次二週」到期的週契約。<b>週三到期</b>代碼 W1、W2、W4、W5（當月第幾個星期三）；<b>沒有 W3</b>，因為第 3 個星期三就是月契約的到期日，會重複。<b>週五到期</b>（2025/6/27 推出）F1～F5，都有。</li><li>所以每天大約有 <b>4 個不同到期日的週選擇權、5 個不同到期日的月選擇權</b>（第三個星期三例外）。</li></ul><h5>履約價</h5><ul><li>新的到期月上市時，通常掛 <b>2～3 個接近市價</b>的履約價。</li><li>間距（美國）：股價 <b>$5～25：$2.5</b>；<b>$25～200：$5</b>；<b>&gt;$200：$10</b>。</li><li>例：股價 $84 → 掛 $80、$85、$90；漲破 $90 再加 $95，跌破 $80 再加 $75。股價 $198 → 掛 $195、$200、$210。</li></ul>',
       terms:[['option class','選擇權類別'],['option series','選擇權序列'],['expiration cycle','到期循環']],
       ex:'Stock options trade with the current month, the following month, and the next two months in the expiration cycle.' },
     { id:'f10h', t:'價內、價平、價外；內含價值與時間價值', en:'Moneyness, intrinsic value and time value',
@@ -44,18 +44,18 @@ DATA.deriv.sections.push(
       body:'<table class="tbl"><tr><th></th><th>Call</th><th>Put</th></tr><tr><td><b>In the money 價內</b></td><td>S &gt; K</td><td>S &lt; K</td></tr><tr><td><b>At the money 價平</b></td><td>S = K</td><td>S = K</td></tr><tr><td><b>Out of the money 價外</b></td><td>S &lt; K</td><td>S &gt; K</td></tr></table><ul><li><b>Intrinsic value 內含價值</b>：call = max(S − K, 0)；put = max(K − S, 0)。</li><li><b>Time value 時間價值</b> = 選擇權價格 − 內含價值。到期日時間價值為 0。</li><li>價內選擇權到期時會被履約（若交易成本不大）。</li><li>履約價間距：交易所設定，通常股價越高間距越大（例如 $2.50、$5、$10）；股價移動超出範圍時會新增履約價。</li></ul>',
       terms:[['in the money','價內'],['at the money','價平'],['out of the money','價外'],['intrinsic value','內含價值'],['time value','時間價值']],
       ex:'The intrinsic value of a call is max(S − K, 0); the option price equals intrinsic value plus time value.' },
-    { id:'f10i', t:'股利、股票分割與部位限制', en:'Dividends, stock splits and position limits',
+    { id:'f10i', t:'股利與股票分割', en:'Dividends and stock splits',
       plain:'交易所的選擇權遇到現金股利不調整；遇到股票分割或股票股利，履約價和股數要調整，讓選擇權價值不變。',
       life:'一張 100 元的鈔票換成兩張 50 元，你的錢沒變；股票 2 拆 1，股價減半，選擇權的履約價也要減半、股數加倍。',
-      body:'<ul><li><b>Cash dividends</b>：交易所交易的選擇權通常<b>不調整</b>（所以股利會影響選擇權價格，Ch11）。</li><li><b>Stock split n-for-m</b>：履約價變成原來的 <b>m/n</b>，每口股數變成原來的 <b>n/m</b>。例：2-for-1 分割，K = 60 → 30，100 股 → 200 股。</li><li><b>Stock dividend 股票股利</b>：當成分割處理。例：20% 股票股利＝<b>6-for-5</b> 分割 → K 乘 5/6、股數乘 6/5。</li><li><b>Position limits 部位限制</b>：一個投資人在<b>同一方向</b>最多能持有幾口；<b>long call 和 short put 算同一方向</b>（都看漲），short call 和 long put 算同一方向。<b>Exercise limits</b> 通常等於部位限制。</li></ul>',
-      terms:[['stock split','股票分割'],['stock dividend','股票股利'],['position limit','部位限制']],
+      body:'<ul><li><b>Cash dividends</b>：交易所交易的選擇權通常<b>不調整</b>（所以股利會影響選擇權價格，Ch11）。</li><li><b>Stock split n-for-m</b>：履約價變成原來的 <b>m/n</b>，每口股數變成原來的 <b>n/m</b>。例：3-for-1 分割，原本「每股 $30 買 100 股」→「每股 $10 買 300 股」（K 是價、股數是量：價 × m/n、量 × n/m）。</li><li><b>Stock dividend 股票股利</b>：當成分割處理。例：20% 股票股利＝<b>6-for-5</b> 分割 → K 乘 5/6、股數乘 6/5。</li></ul>',
+      terms:[['stock split','股票分割'],['stock dividend','股票股利']],
       ex:'For an n-for-m stock split, the strike price is reduced to m/n of its previous value and the number of shares covered is increased to n/m.' },
-    { id:'f10j', t:'交易、保證金與結算', en:'Trading, margin and the OCC',
-      plain:'買選擇權要付全額（不能融資）；賣選擇權因為有義務，要繳保證金。結算機構保證履約。',
-      life:'買演唱會票的權利要先付清訂金；答應別人用固定價格賣票的人，主辦單位會先扣你一筆押金，以免你跑掉。',
-      body:'<ul><li><b>Market maker 造市者</b>：同時報 bid 和 ask，提供流動性；<b>bid-ask spread</b> 是他的收入來源。</li><li><b>Offsetting order 反向平倉</b>：買方可以賣出同一個選擇權平倉，賣方可以買回。</li><li><b>Margin</b>：買選擇權（到期 9 個月以內）要<b>全額付清</b>；<b>寫選擇權（尤其 naked option 裸賣）要繳保證金</b>，因為賣方有潛在大損失。</li><li><b>Options Clearing Corporation (OCC)</b>：類似期貨的結算所，<b>保證選擇權賣方會履行義務</b>，並記錄所有多空部位。</li><li>履約：買方通知經紀商 → OCC → 隨機指派給某個賣方。</li><li>其他相關：<b>warrants 認股權證</b>、<b>employee stock options 員工認股權</b>、<b>convertibles 可轉債</b>是由<b>公司發行</b>，履約時公司發行新股 → 會<b>稀釋股權</b>；交易所選擇權履約則是在既有股票間移轉，不影響流通股數。</li></ul>',
-      terms:[['market maker','造市者'],['naked option','裸賣選擇權'],['OCC','選擇權結算公司'],['warrant','認股權證'],['dilution','稀釋']],
-      ex:'Options with maturities under nine months must be paid for in full, while writers of options must maintain margin accounts; the Options Clearing Corporation guarantees that writers will fulfill their obligations.' }
+    { id:'f10j', t:'權證、員工認股權、可轉債', en:'Warrants, employee stock options and convertibles',
+      plain:'這三種都像選擇權，但不是在交易所由投資人互相簽的。由標的公司自己發行的，履約時公司要發新股，會稀釋股權；台灣的權證多由券商發行，就不會稀釋。',
+      life:'公司發員工認股權，就像餐廳發「之後可以用原價入股」的券給員工：員工用了，股東變多，每個人分到的就變少。',
+      terms:[['call warrant','認購權證'],['put warrant','認售權證'],['employee stock option','員工認股權'],['convertible bond','可轉換公司債'],['dilution','稀釋']],
+      body:'<ul><li><b>Warrants 權證</b>：認購權證（call warrant）、認售權證（put warrant）。<b>投資人只能當買方</b>。發行者可以是<b>標的公司</b>或<b>金融機構</b>（台灣：<b>券商</b>）。</li><li>標的公司對自己的股票發行認購權證 → 履約時通常<b>發行新股 → 股權稀釋</b>；券商發行的權證<b>沒有稀釋</b>效果。</li><li><b>Employee stock options 員工認股權</b>：公司給高階主管的報酬，發行時通常是<b>價平</b>；履約時公司發新股，用 K 賣給員工 → <b>也會稀釋</b>。</li><li><b>Convertible bonds 可轉換公司債</b>：一般債券＋在未來特定時間可依<b>事先約定的轉換比例</b>換成股票 → <b>可轉債 ＝ 債券 ＋ 股票的 call</b>。</li><li>可轉債通常是 <b>callable</b>（公司可以提前買回）：這是發行者<b>強迫投資人提早轉換</b>的方法。</li><li>補充：賣出選擇權有義務，要繳保證金（台灣的規定見期交所公告）。</li></ul>',
+      ex:'Warrants, employee stock options and convertible bonds are issued by the company; when they are exercised the company issues new shares, which dilutes existing shareholders. A convertible bond is a regular bond plus a call option on the stock.' }
   ]}
 );
 
@@ -95,13 +95,17 @@ DATA.deriv.mcq.push(
   {u:'ch10', q:'Which statement about stock index options is most accurate?', o:['They are settled by delivering the stocks in the index','They are usually European and cash-settled, with contract size such as $100 times the index','They cannot be traded on exchanges','They always have the same size as stock options'], a:1, e:'指數選擇權多為歐式、現金結算；美國 $100 × 指數，台指選擇權 NT$50 × 指數。'},
   {u:'ch10', q:'A stock is on the February cycle. At the beginning of February, which expiration months are traded?', o:['February, May, August, November','February, March, April, May','February, March, May, August','March, April, May, August'], a:2, e:'當月（2）、下個月（3）＋循環中接下來兩個月（5、8）。'},
   {u:'ch10', q:'A stock is on the February cycle. After the November expiration (end of November), which expiration months are traded?', o:['December, January, February, May','November, December, February, May','December, February, May, August','January, February, May, August'], a:0, e:'當月變成 12、下個月 1，循環中接下來兩個月 2、5。'},
-  {u:'ch10', q:'All call options on a given stock with the same strike price and expiration date form an option:', o:['Class','Cycle','Series','Position limit'], a:2, e:'Option class：同一標的、同一種類；option series：class 中履約價和到期日都相同的。'},
+  {u:'ch10', q:'All call options on a given stock with the same strike price and expiration date form an option:', o:['Class','Cycle','Series','Strike'], a:2, e:'Option class：同一標的、同一種類；option series：class 中履約價和到期日都相同的。'},
   {u:'ch10', q:'A put option with K = $50 when the stock price is $45 is:', o:['Out of the money','At the money','In the money','Worthless'], a:2, e:'Put：S < K 為價內。內含價值 = 50 − 45 = 5。'},
   {u:'ch10', q:'A call has K = $40, the stock price is $46, and the call price is $8. What is its time value?', o:['$0','$2','$6','$8'], a:1, e:'內含價值 = 46 − 40 = 6；時間價值 = 8 − 6 = 2。'},
   {u:'ch10', q:'A stock undergoes a 2-for-1 split. An option on 100 shares with strike $60 becomes an option on:', o:['200 shares with strike $30','100 shares with strike $30','200 shares with strike $60','50 shares with strike $120'], a:0, e:'n-for-m 分割：K 變為 m/n 倍（60 × 1/2 = 30），股數變為 n/m 倍（100 × 2 = 200）。'},
   {u:'ch10', q:'How are exchange-traded options typically adjusted for a cash dividend?', o:['Strike price is reduced by the dividend','Number of shares is increased','No adjustment is made','The option is cancelled'], a:2, e:'交易所選擇權遇現金股利通常不調整；股票分割和股票股利才調整。'},
-  {u:'ch10', q:'For position-limit purposes, which two positions are counted on the same side of the market?', o:['Long calls and long puts','Long calls and short puts','Short calls and short puts','Long puts and short puts'], a:1, e:'Long call 和 short put 都看漲，算同一方向；short call 和 long put 算另一方向。'},
-  {u:'ch10', q:'Which statement about margin for exchange-traded options is correct?', o:['Option buyers can always borrow 50% of the premium','Option writers do not need margin because they receive the premium','Options with maturities under nine months must be paid for in full, and writers must post margin','Only buyers of puts post margin'], a:2, e:'買方（9 個月內到期）要全額付清；寫選擇權有潛在損失，要繳保證金。'},
+  {u:'ch10', q:'In Taiwan, stock options list the two nearest months plus one quarterly month. On 2026/11/30, after the November contract has expired, which months are traded?', o:['November, December, March','December, January, March','December, January, February','December, March, June'], a:1, e:'台灣股票選擇權：2 個近月＋1 個季月 → 12、1 月＋3 月。到期日是交割月份的第 3 個星期三。'},
+  {u:'ch10', q:'Which weekly TXO contract expiring on a Wednesday does NOT exist, and why?', o:['W1, because the first Wednesday is a holiday','W3, because the third Wednesday is the expiration date of the monthly contract','W5, because no month has five Wednesdays','W2, because it overlaps with the Friday contract'], a:1, e:'第 3 個星期三是月契約的到期日，所以沒有 W3。週五到期的 F1～F5 都有。'},
+  {u:'ch10', q:'A stock trades at $84 when a new expiration month is introduced. Which strike prices are most likely to be listed?', o:['$82.50, $85, $87.50','$80, $85, $90','$75, $85, $95','$80, $90, $100'], a:1, e:'$25～200 的間距是 $5，掛 2～3 個接近市價的履約價 → 80、85、90。'},
+  {u:'ch10', q:'A 20% stock dividend is treated like which stock split for adjusting option terms?', o:['2-for-1','6-for-5','5-for-6','1-for-5'], a:1, e:'1,000 股配 200 股 → 1.2 for 1 ＝ 6-for-5：K × 5/6、股數 × 6/5。'},
+  {u:'ch10', q:'In Taiwan, a call warrant issued by a securities firm (broker) differs from one issued by the company itself in that:', o:['Investors can write it','Its exercise does not dilute existing shareholders','It has no strike price','It is always a put'], a:1, e:'公司自己發的認購權證履約要發新股 → 稀釋；券商發行的不會。投資人都只能當買方。'},
+  {u:'ch10', q:'A convertible bond can be viewed as:', o:['A bond plus a put on the stock','A bond plus a call on the stock','A short call plus a long put','A zero-coupon bond only'], a:1, e:'可轉債 ＝ 一般債券 ＋ 依約定比例換股的權利（call）。通常可贖回（callable），讓發行者能逼投資人提早轉換。'},
   {u:'ch10', q:'Why do warrants and employee stock options differ from exchange-traded options when exercised?', o:['They are always European','The company issues new shares, which can dilute existing shareholders','They are settled in cash only','They have no strike price'], a:1, e:'公司發行的認股權證、員工認股權、可轉債履約時公司發行新股 → 稀釋；交易所選擇權只是既有股票易手。'}
 );
 
@@ -110,7 +114,7 @@ DATA.deriv.match = [
   ['premium','買方先付的權利金'], ['writer','賣出選擇權的一方'], ['long call payoff','max(S_T − K, 0)'], ['long put payoff','max(K − S_T, 0)'],
   ['call breakeven','K + c'], ['put breakeven','K − p'], ['in the money call','S > K'], ['in the money put','S < K'],
   ['intrinsic value','現在履約可得的價值'], ['time value','權利金 − 內含價值'], ['option series','同 class、同 K、同到期日'], ['February cycle','2、5、8、11 月'],
-  ['2-for-1 split','K 減半、股數加倍'], ['OCC','保證賣方履約'], ['warrant','公司發行、履約會稀釋'], ['TXO','NT$50 × 臺指']
+  ['2-for-1 split','K 減半、股數加倍'], ['convertible bond','債券＋股票的 call'], ['warrant','公司發行、履約會稀釋'], ['TXO','NT$50 × 臺指'], ['台灣股票選擇權','2 個近月＋1 個季月'], ['沒有 W3','第 3 個星期三是月契約到期日'], ['$25～200 履約價間距','$5']
 ].map(p => (p.u = 'ch10', p));
 
 DATA.deriv.sort = [
@@ -119,13 +123,5 @@ DATA.deriv.sort = [
   { t:'價內、價平還是價外？', b:['價內','價平','價外'], u:'ch10',
     items:[['Call，S = 55、K = 50',0], ['Put，S = 45、K = 50',0], ['Call，S = 50、K = 50',1], ['Put，S = 50、K = 50',1], ['Call，S = 45、K = 50',2], ['Put，S = 55、K = 50',2]] }
 ];
-
-// 期末大抄：Ch10 版本，f_deriv2.js 會換成 Ch10–13 完整版
-DATA.deriv.cheat = `<div class="cheat"><p class="sm-p">A4 正反面手抄：只放公式、觀念、做法，<b>不可抄考古題和習題</b>。目前只有 Ch10，Ch11–13 講義出來後會補上。</p>
-<div class="cmust"><h3>Ch10 選擇權市場</h3>
-<div class="cblk"><h4>四種部位</h4><ul><li>Long call：max(S<sub>T</sub> − K, 0) − c；兩平 K + c；最大損失 c</li><li>Short call：−max(S<sub>T</sub> − K, 0) + c；最大利潤 c、損失無限</li><li>Long put：max(K − S<sub>T</sub>, 0) − p；兩平 K − p；最大利潤 K − p</li><li>Short put：−max(K − S<sub>T</sub>, 0) + p；最大損失 K − p</li><li><b>要不要履約看 payoff，不是 profit</b></li></ul></div>
-<div class="cblk"><h4>價內價外與價值</h4><ul><li>Call 價內 S &gt; K；put 價內 S &lt; K</li><li>內含價值：call max(S − K, 0)、put max(K − S, 0)；時間價值 = 價格 − 內含價值</li></ul></div>
-<div class="cblk"><h4>合約規格</h4><ul><li>美國股票 100 股；台灣股票選擇權 2,000 股、ETF 10,000 單位；外幣 10,000 單位；指數 $100 × 指數（TXO NT$50 × 指數）</li><li>循環：Jan 1/4/7/10、Feb 2/5/8/11、Mar 3/6/9/12；可交易＝當月＋下個月＋循環中下兩個月</li><li>n-for-m 分割：K × m/n、股數 × n/m；股票股利同分割；現金股利不調整</li><li>部位限制：long call 和 short put 同方向</li><li>買方 9 個月內全額付清；賣方繳保證金；OCC 保證履約</li></ul></div>
-</div></div>`;
 
 TERM.balance(DATA.deriv.mcq.filter(q => q.u === 'ch10'));

@@ -8414,7 +8414,7 @@ TERM.nav = () => (TERM.sems.find(s => s.id === TERM.cur) || { subj: [] }).subj;
   const KEEP = ['formulas', 'cheat', 'sums'];
   const QUIZ = ['mcq', 'mcqEn', 'problems', 'gens', 'flash', 'essays', 'cases', 'match', 'extraPairs', 'sort'];
   const FINAL = {
-    deriv: '課本：Hull《Options, Futures & Other Derivatives》11版。期末考 2026/12/21，範圍 Ch10 選擇權市場、Ch11 股票選擇權的性質、Ch12 選擇權交易策略、Ch13 二元樹。可帶 A4 手抄小抄（不可抄考古題和習題）＋計算機，英文作答。期中範圍按上面的「期中」切換。',
+    deriv: '課本：Hull《Options, Futures & Other Derivatives》11版。期末考 2026/12/21，範圍 Ch10 選擇權市場、Ch11 股票選擇權的性質、Ch12 選擇權交易策略、Ch13 二元樹（講義教到 Delta）。可帶 A4 手抄小抄（不可抄考古題和習題）＋計算機，英文作答。期中範圍按上面的「期中」切換。',
     invest: '期末考 2026/12/22。期中後的範圍：產業分析（產業生命週期、景氣循環與產業、波特五力）、財務報表分析（三大報表、ROE／ROA、杜邦分析、週轉率、償債能力、成長潛力），以及期中考上課講解的個人借貸與槓桿工具。期中範圍按上面的「期中」切換。',
     law: '期末考 2026/12/23。期中後進入勞動法：招募、就業與歧視（就服法§5、性平法、中高齡就促法、二階段審查、直接／間接歧視、舉證責任、招募流程五關）。選擇題重點仍是「條號＋關鍵字」和把案例套進要件。期中的民法範圍和條文速記表按上面的「期中」切換。',
     mgmt: 'Robbins & Coulter《Management》15 版。期末考 12/23（第 16 週），範圍：Ch12 人力資源管理、Ch17 領導、Ch18 控制（含 18a 規劃與控制技術、18b 作業管理）。題型預計和期中一樣是選擇題 → 到「遊戲＆打怪」選單元練。期中範圍按上面的「期中」切換。',
@@ -9251,7 +9251,7 @@ DATA.invest.sort = [
 ];
 
 ['i7', 'i8', 'i9'].forEach(u => TERM.balance(DATA.invest.mcq.filter(q => q.u === u)));
-// ===== 衍金 期末：Ch10 選擇權市場的運作（Ch11–13 在 f_deriv2.js） =====
+// ===== 衍金 期末：Ch10 選擇權市場的運作（依講義前半部＋後半部；Ch11–13 在 f_deriv2.js） =====
 DATA.deriv.sections.push(
   { id:'ch10', t:'Ch10 選擇權市場的運作', cards: [
     { id:'f10a', t:'選擇權是什麼？和遠期、期貨差在哪', en:'Options vs. forwards and futures',
@@ -9285,10 +9285,10 @@ DATA.deriv.sections.push(
       life:'台指選擇權每一點 50 元，指數 20,000 點時一口代表 100 萬元的指數。',
       body:'<table class="tbl"><tr><th>標的</th><th>美國（課本）</th><th>台灣期交所</th></tr><tr><td>股票／ETF</td><td><b>100 股</b></td><td>股票選擇權 <b>2,000 股</b>；ETF <b>10,000 受益單位</b></td></tr><tr><td>外幣</td><td><b>10,000 單位</b>外幣</td><td>—</td></tr><tr><td>股價指數</td><td><b>$100 × 指數</b>；多為歐式、<b>現金結算</b></td><td>臺指選擇權 TXO：<b>NT$50 × 指數</b></td></tr><tr><td>期貨</td><td>配合期貨合約；期貨選擇權通常在期貨到期前不久到期</td><td>—</td></tr></table>',
       ex:'An exchange-traded stock option contract is normally for 100 shares, whereas an index option is typically $100 times the index and is cash-settled.' },
-    { id:'f10g', t:'合約規格與到期循環', en:'Specifications and expiration cycles',
-      plain:'一個選擇權由四件事決定：到期日、履約價、歐式或美式、買權或賣權。股票選擇權的到期月照循環排：當月、下個月，再加循環中的下兩個月。',
+    { id:'f10g', t:'合約規格：到期月份、到期日、履約價', en:'Specifications: expiration months, dates and strikes',
+      plain:'一個選擇權由四件事決定：到期日、履約價、歐式或美式、買權或賣權。美國股票選擇權照循環排到期月；台灣股票選擇權是 2 個近月＋1 個季月，臺指選擇權是 3 個近月＋2 個季月，再加週選擇權。履約價依股價高低有固定間距。',
       life:'就像公車班表：二月循環的車只在 2、5、8、11 月發車，但一定還有「這個月」和「下個月」兩班。',
-      body:'<ul><li>規格：<b>expiration date</b>、<b>strike price</b>、<b>European or American</b>、<b>call or put（option class）</b>。</li><li><b>Option class</b>：同一標的、同一種類（全部 call 或全部 put）；<b>option series</b>：同一 class 中，到期日和履約價都相同的選擇權。</li><li>到期循環：<b>January cycle 1、4、7、10 月</b>；<b>February cycle 2、5、8、11 月</b>；<b>March cycle 3、6、9、12 月</b>。</li><li>股票選擇權在任一時間可交易的到期月：<b>current month 當月、following month 下個月，以及循環中接下來的兩個月</b>。</li><li>例（二月循環）：<b>二月初 2、3、5、8</b>；二月到期後的<b>二月底 3、4、5、8</b>；<b>十一月初 11、12、2、5</b>；<b>十一月底 12、1、2、5</b>。</li><li>到期日通常是到期月的<b>第三個星期五</b>。</li></ul>',
+      body:'<ul><li>規格：<b>expiration date</b>、<b>strike price</b>、<b>European or American</b>、<b>call or put（option class）</b>。</li><li><b>Option class</b>：同一標的、同一種類（全部 call 或全部 put）；<b>option series</b>：同一 class 中，到期日和履約價都相同的選擇權。</li><li>到期循環：<b>January cycle 1、4、7、10 月</b>；<b>February cycle 2、5、8、11 月</b>；<b>March cycle 3、6、9、12 月</b>。</li><li>股票選擇權在任一時間可交易的到期月：<b>current month 當月、following month 下個月，以及循環中接下來的兩個月</b>。</li><li>例（二月循環）：<b>二月初 2、3、5、8</b>；二月到期後的<b>二月底 3、4、5、8</b>；<b>十一月初 11、12、2、5</b>；<b>十一月底 12、1、2、5</b>。</li><li>美國：到期日通常是到期月的<b>第三個星期五</b>。</li></ul><h5>台灣期交所</h5><ul><li><b>股票選擇權</b>：<b>2 個近月＋1 個季月</b>；到期日＝交割月份的<b>第 3 個星期三</b>。例：11/9 可交易 11、12、3 月；11/30（11 月已到期）可交易 12、1、3 月。</li><li><b>臺指選擇權 TXO 月契約</b>：<b>3 個近月＋2 個季月</b>（例：11 月時 11、12、1 月＋3、6 月）。</li><li><b>週選擇權</b>：每週加掛「次二週」到期的週契約。<b>週三到期</b>代碼 W1、W2、W4、W5（當月第幾個星期三）；<b>沒有 W3</b>，因為第 3 個星期三就是月契約的到期日，會重複。<b>週五到期</b>（2025/6/27 推出）F1～F5，都有。</li><li>所以每天大約有 <b>4 個不同到期日的週選擇權、5 個不同到期日的月選擇權</b>（第三個星期三例外）。</li></ul><h5>履約價</h5><ul><li>新的到期月上市時，通常掛 <b>2～3 個接近市價</b>的履約價。</li><li>間距（美國）：股價 <b>$5～25：$2.5</b>；<b>$25～200：$5</b>；<b>&gt;$200：$10</b>。</li><li>例：股價 $84 → 掛 $80、$85、$90；漲破 $90 再加 $95，跌破 $80 再加 $75。股價 $198 → 掛 $195、$200、$210。</li></ul>',
       terms:[['option class','選擇權類別'],['option series','選擇權序列'],['expiration cycle','到期循環']],
       ex:'Stock options trade with the current month, the following month, and the next two months in the expiration cycle.' },
     { id:'f10h', t:'價內、價平、價外；內含價值與時間價值', en:'Moneyness, intrinsic value and time value',
@@ -9297,18 +9297,18 @@ DATA.deriv.sections.push(
       body:'<table class="tbl"><tr><th></th><th>Call</th><th>Put</th></tr><tr><td><b>In the money 價內</b></td><td>S &gt; K</td><td>S &lt; K</td></tr><tr><td><b>At the money 價平</b></td><td>S = K</td><td>S = K</td></tr><tr><td><b>Out of the money 價外</b></td><td>S &lt; K</td><td>S &gt; K</td></tr></table><ul><li><b>Intrinsic value 內含價值</b>：call = max(S − K, 0)；put = max(K − S, 0)。</li><li><b>Time value 時間價值</b> = 選擇權價格 − 內含價值。到期日時間價值為 0。</li><li>價內選擇權到期時會被履約（若交易成本不大）。</li><li>履約價間距：交易所設定，通常股價越高間距越大（例如 $2.50、$5、$10）；股價移動超出範圍時會新增履約價。</li></ul>',
       terms:[['in the money','價內'],['at the money','價平'],['out of the money','價外'],['intrinsic value','內含價值'],['time value','時間價值']],
       ex:'The intrinsic value of a call is max(S − K, 0); the option price equals intrinsic value plus time value.' },
-    { id:'f10i', t:'股利、股票分割與部位限制', en:'Dividends, stock splits and position limits',
+    { id:'f10i', t:'股利與股票分割', en:'Dividends and stock splits',
       plain:'交易所的選擇權遇到現金股利不調整；遇到股票分割或股票股利，履約價和股數要調整，讓選擇權價值不變。',
       life:'一張 100 元的鈔票換成兩張 50 元，你的錢沒變；股票 2 拆 1，股價減半，選擇權的履約價也要減半、股數加倍。',
-      body:'<ul><li><b>Cash dividends</b>：交易所交易的選擇權通常<b>不調整</b>（所以股利會影響選擇權價格，Ch11）。</li><li><b>Stock split n-for-m</b>：履約價變成原來的 <b>m/n</b>，每口股數變成原來的 <b>n/m</b>。例：2-for-1 分割，K = 60 → 30，100 股 → 200 股。</li><li><b>Stock dividend 股票股利</b>：當成分割處理。例：20% 股票股利＝<b>6-for-5</b> 分割 → K 乘 5/6、股數乘 6/5。</li><li><b>Position limits 部位限制</b>：一個投資人在<b>同一方向</b>最多能持有幾口；<b>long call 和 short put 算同一方向</b>（都看漲），short call 和 long put 算同一方向。<b>Exercise limits</b> 通常等於部位限制。</li></ul>',
-      terms:[['stock split','股票分割'],['stock dividend','股票股利'],['position limit','部位限制']],
+      body:'<ul><li><b>Cash dividends</b>：交易所交易的選擇權通常<b>不調整</b>（所以股利會影響選擇權價格，Ch11）。</li><li><b>Stock split n-for-m</b>：履約價變成原來的 <b>m/n</b>，每口股數變成原來的 <b>n/m</b>。例：3-for-1 分割，原本「每股 $30 買 100 股」→「每股 $10 買 300 股」（K 是價、股數是量：價 × m/n、量 × n/m）。</li><li><b>Stock dividend 股票股利</b>：當成分割處理。例：20% 股票股利＝<b>6-for-5</b> 分割 → K 乘 5/6、股數乘 6/5。</li></ul>',
+      terms:[['stock split','股票分割'],['stock dividend','股票股利']],
       ex:'For an n-for-m stock split, the strike price is reduced to m/n of its previous value and the number of shares covered is increased to n/m.' },
-    { id:'f10j', t:'交易、保證金與結算', en:'Trading, margin and the OCC',
-      plain:'買選擇權要付全額（不能融資）；賣選擇權因為有義務，要繳保證金。結算機構保證履約。',
-      life:'買演唱會票的權利要先付清訂金；答應別人用固定價格賣票的人，主辦單位會先扣你一筆押金，以免你跑掉。',
-      body:'<ul><li><b>Market maker 造市者</b>：同時報 bid 和 ask，提供流動性；<b>bid-ask spread</b> 是他的收入來源。</li><li><b>Offsetting order 反向平倉</b>：買方可以賣出同一個選擇權平倉，賣方可以買回。</li><li><b>Margin</b>：買選擇權（到期 9 個月以內）要<b>全額付清</b>；<b>寫選擇權（尤其 naked option 裸賣）要繳保證金</b>，因為賣方有潛在大損失。</li><li><b>Options Clearing Corporation (OCC)</b>：類似期貨的結算所，<b>保證選擇權賣方會履行義務</b>，並記錄所有多空部位。</li><li>履約：買方通知經紀商 → OCC → 隨機指派給某個賣方。</li><li>其他相關：<b>warrants 認股權證</b>、<b>employee stock options 員工認股權</b>、<b>convertibles 可轉債</b>是由<b>公司發行</b>，履約時公司發行新股 → 會<b>稀釋股權</b>；交易所選擇權履約則是在既有股票間移轉，不影響流通股數。</li></ul>',
-      terms:[['market maker','造市者'],['naked option','裸賣選擇權'],['OCC','選擇權結算公司'],['warrant','認股權證'],['dilution','稀釋']],
-      ex:'Options with maturities under nine months must be paid for in full, while writers of options must maintain margin accounts; the Options Clearing Corporation guarantees that writers will fulfill their obligations.' }
+    { id:'f10j', t:'權證、員工認股權、可轉債', en:'Warrants, employee stock options and convertibles',
+      plain:'這三種都像選擇權，但不是在交易所由投資人互相簽的。由標的公司自己發行的，履約時公司要發新股，會稀釋股權；台灣的權證多由券商發行，就不會稀釋。',
+      life:'公司發員工認股權，就像餐廳發「之後可以用原價入股」的券給員工：員工用了，股東變多，每個人分到的就變少。',
+      terms:[['call warrant','認購權證'],['put warrant','認售權證'],['employee stock option','員工認股權'],['convertible bond','可轉換公司債'],['dilution','稀釋']],
+      body:'<ul><li><b>Warrants 權證</b>：認購權證（call warrant）、認售權證（put warrant）。<b>投資人只能當買方</b>。發行者可以是<b>標的公司</b>或<b>金融機構</b>（台灣：<b>券商</b>）。</li><li>標的公司對自己的股票發行認購權證 → 履約時通常<b>發行新股 → 股權稀釋</b>；券商發行的權證<b>沒有稀釋</b>效果。</li><li><b>Employee stock options 員工認股權</b>：公司給高階主管的報酬，發行時通常是<b>價平</b>；履約時公司發新股，用 K 賣給員工 → <b>也會稀釋</b>。</li><li><b>Convertible bonds 可轉換公司債</b>：一般債券＋在未來特定時間可依<b>事先約定的轉換比例</b>換成股票 → <b>可轉債 ＝ 債券 ＋ 股票的 call</b>。</li><li>可轉債通常是 <b>callable</b>（公司可以提前買回）：這是發行者<b>強迫投資人提早轉換</b>的方法。</li><li>補充：賣出選擇權有義務，要繳保證金（台灣的規定見期交所公告）。</li></ul>',
+      ex:'Warrants, employee stock options and convertible bonds are issued by the company; when they are exercised the company issues new shares, which dilutes existing shareholders. A convertible bond is a regular bond plus a call option on the stock.' }
   ]}
 );
 
@@ -9348,13 +9348,17 @@ DATA.deriv.mcq.push(
   {u:'ch10', q:'Which statement about stock index options is most accurate?', o:['They are settled by delivering the stocks in the index','They are usually European and cash-settled, with contract size such as $100 times the index','They cannot be traded on exchanges','They always have the same size as stock options'], a:1, e:'指數選擇權多為歐式、現金結算；美國 $100 × 指數，台指選擇權 NT$50 × 指數。'},
   {u:'ch10', q:'A stock is on the February cycle. At the beginning of February, which expiration months are traded?', o:['February, May, August, November','February, March, April, May','February, March, May, August','March, April, May, August'], a:2, e:'當月（2）、下個月（3）＋循環中接下來兩個月（5、8）。'},
   {u:'ch10', q:'A stock is on the February cycle. After the November expiration (end of November), which expiration months are traded?', o:['December, January, February, May','November, December, February, May','December, February, May, August','January, February, May, August'], a:0, e:'當月變成 12、下個月 1，循環中接下來兩個月 2、5。'},
-  {u:'ch10', q:'All call options on a given stock with the same strike price and expiration date form an option:', o:['Class','Cycle','Series','Position limit'], a:2, e:'Option class：同一標的、同一種類；option series：class 中履約價和到期日都相同的。'},
+  {u:'ch10', q:'All call options on a given stock with the same strike price and expiration date form an option:', o:['Class','Cycle','Series','Strike'], a:2, e:'Option class：同一標的、同一種類；option series：class 中履約價和到期日都相同的。'},
   {u:'ch10', q:'A put option with K = $50 when the stock price is $45 is:', o:['Out of the money','At the money','In the money','Worthless'], a:2, e:'Put：S < K 為價內。內含價值 = 50 − 45 = 5。'},
   {u:'ch10', q:'A call has K = $40, the stock price is $46, and the call price is $8. What is its time value?', o:['$0','$2','$6','$8'], a:1, e:'內含價值 = 46 − 40 = 6；時間價值 = 8 − 6 = 2。'},
   {u:'ch10', q:'A stock undergoes a 2-for-1 split. An option on 100 shares with strike $60 becomes an option on:', o:['200 shares with strike $30','100 shares with strike $30','200 shares with strike $60','50 shares with strike $120'], a:0, e:'n-for-m 分割：K 變為 m/n 倍（60 × 1/2 = 30），股數變為 n/m 倍（100 × 2 = 200）。'},
   {u:'ch10', q:'How are exchange-traded options typically adjusted for a cash dividend?', o:['Strike price is reduced by the dividend','Number of shares is increased','No adjustment is made','The option is cancelled'], a:2, e:'交易所選擇權遇現金股利通常不調整；股票分割和股票股利才調整。'},
-  {u:'ch10', q:'For position-limit purposes, which two positions are counted on the same side of the market?', o:['Long calls and long puts','Long calls and short puts','Short calls and short puts','Long puts and short puts'], a:1, e:'Long call 和 short put 都看漲，算同一方向；short call 和 long put 算另一方向。'},
-  {u:'ch10', q:'Which statement about margin for exchange-traded options is correct?', o:['Option buyers can always borrow 50% of the premium','Option writers do not need margin because they receive the premium','Options with maturities under nine months must be paid for in full, and writers must post margin','Only buyers of puts post margin'], a:2, e:'買方（9 個月內到期）要全額付清；寫選擇權有潛在損失，要繳保證金。'},
+  {u:'ch10', q:'In Taiwan, stock options list the two nearest months plus one quarterly month. On 2026/11/30, after the November contract has expired, which months are traded?', o:['November, December, March','December, January, March','December, January, February','December, March, June'], a:1, e:'台灣股票選擇權：2 個近月＋1 個季月 → 12、1 月＋3 月。到期日是交割月份的第 3 個星期三。'},
+  {u:'ch10', q:'Which weekly TXO contract expiring on a Wednesday does NOT exist, and why?', o:['W1, because the first Wednesday is a holiday','W3, because the third Wednesday is the expiration date of the monthly contract','W5, because no month has five Wednesdays','W2, because it overlaps with the Friday contract'], a:1, e:'第 3 個星期三是月契約的到期日，所以沒有 W3。週五到期的 F1～F5 都有。'},
+  {u:'ch10', q:'A stock trades at $84 when a new expiration month is introduced. Which strike prices are most likely to be listed?', o:['$82.50, $85, $87.50','$80, $85, $90','$75, $85, $95','$80, $90, $100'], a:1, e:'$25～200 的間距是 $5，掛 2～3 個接近市價的履約價 → 80、85、90。'},
+  {u:'ch10', q:'A 20% stock dividend is treated like which stock split for adjusting option terms?', o:['2-for-1','6-for-5','5-for-6','1-for-5'], a:1, e:'1,000 股配 200 股 → 1.2 for 1 ＝ 6-for-5：K × 5/6、股數 × 6/5。'},
+  {u:'ch10', q:'In Taiwan, a call warrant issued by a securities firm (broker) differs from one issued by the company itself in that:', o:['Investors can write it','Its exercise does not dilute existing shareholders','It has no strike price','It is always a put'], a:1, e:'公司自己發的認購權證履約要發新股 → 稀釋；券商發行的不會。投資人都只能當買方。'},
+  {u:'ch10', q:'A convertible bond can be viewed as:', o:['A bond plus a put on the stock','A bond plus a call on the stock','A short call plus a long put','A zero-coupon bond only'], a:1, e:'可轉債 ＝ 一般債券 ＋ 依約定比例換股的權利（call）。通常可贖回（callable），讓發行者能逼投資人提早轉換。'},
   {u:'ch10', q:'Why do warrants and employee stock options differ from exchange-traded options when exercised?', o:['They are always European','The company issues new shares, which can dilute existing shareholders','They are settled in cash only','They have no strike price'], a:1, e:'公司發行的認股權證、員工認股權、可轉債履約時公司發行新股 → 稀釋；交易所選擇權只是既有股票易手。'}
 );
 
@@ -9363,7 +9367,7 @@ DATA.deriv.match = [
   ['premium','買方先付的權利金'], ['writer','賣出選擇權的一方'], ['long call payoff','max(S_T − K, 0)'], ['long put payoff','max(K − S_T, 0)'],
   ['call breakeven','K + c'], ['put breakeven','K − p'], ['in the money call','S > K'], ['in the money put','S < K'],
   ['intrinsic value','現在履約可得的價值'], ['time value','權利金 − 內含價值'], ['option series','同 class、同 K、同到期日'], ['February cycle','2、5、8、11 月'],
-  ['2-for-1 split','K 減半、股數加倍'], ['OCC','保證賣方履約'], ['warrant','公司發行、履約會稀釋'], ['TXO','NT$50 × 臺指']
+  ['2-for-1 split','K 減半、股數加倍'], ['convertible bond','債券＋股票的 call'], ['warrant','公司發行、履約會稀釋'], ['TXO','NT$50 × 臺指'], ['台灣股票選擇權','2 個近月＋1 個季月'], ['沒有 W3','第 3 個星期三是月契約到期日'], ['$25～200 履約價間距','$5']
 ].map(p => (p.u = 'ch10', p));
 
 DATA.deriv.sort = [
@@ -9373,16 +9377,8 @@ DATA.deriv.sort = [
     items:[['Call，S = 55、K = 50',0], ['Put，S = 45、K = 50',0], ['Call，S = 50、K = 50',1], ['Put，S = 50、K = 50',1], ['Call，S = 45、K = 50',2], ['Put，S = 55、K = 50',2]] }
 ];
 
-// 期末大抄：Ch10 版本，f_deriv2.js 會換成 Ch10–13 完整版
-DATA.deriv.cheat = `<div class="cheat"><p class="sm-p">A4 正反面手抄：只放公式、觀念、做法，<b>不可抄考古題和習題</b>。目前只有 Ch10，Ch11–13 講義出來後會補上。</p>
-<div class="cmust"><h3>Ch10 選擇權市場</h3>
-<div class="cblk"><h4>四種部位</h4><ul><li>Long call：max(S<sub>T</sub> − K, 0) − c；兩平 K + c；最大損失 c</li><li>Short call：−max(S<sub>T</sub> − K, 0) + c；最大利潤 c、損失無限</li><li>Long put：max(K − S<sub>T</sub>, 0) − p；兩平 K − p；最大利潤 K − p</li><li>Short put：−max(K − S<sub>T</sub>, 0) + p；最大損失 K − p</li><li><b>要不要履約看 payoff，不是 profit</b></li></ul></div>
-<div class="cblk"><h4>價內價外與價值</h4><ul><li>Call 價內 S &gt; K；put 價內 S &lt; K</li><li>內含價值：call max(S − K, 0)、put max(K − S, 0)；時間價值 = 價格 − 內含價值</li></ul></div>
-<div class="cblk"><h4>合約規格</h4><ul><li>美國股票 100 股；台灣股票選擇權 2,000 股、ETF 10,000 單位；外幣 10,000 單位；指數 $100 × 指數（TXO NT$50 × 指數）</li><li>循環：Jan 1/4/7/10、Feb 2/5/8/11、Mar 3/6/9/12；可交易＝當月＋下個月＋循環中下兩個月</li><li>n-for-m 分割：K × m/n、股數 × n/m；股票股利同分割；現金股利不調整</li><li>部位限制：long call 和 short put 同方向</li><li>買方 9 個月內全額付清；賣方繳保證金；OCC 保證履約</li></ul></div>
-</div></div>`;
-
 TERM.balance(DATA.deriv.mcq.filter(q => q.u === 'ch10'));
-// ===== 衍金 期末：Ch11 股票選擇權的性質、Ch12 選擇權交易策略、Ch13 二元樹（依課本整理，講義出來再對照） =====
+// ===== 衍金 期末：Ch11 股票選擇權的性質、Ch12 選擇權交易策略、Ch13 二元樹（依講義整理，範圍到 Ch13 的 Delta） =====
 DATA.deriv.sections.push(
   { id:'ch11', t:'Ch11 股票選擇權的性質', cards: [
     { id:'f11a', t:'影響選擇權價格的六個因素', en:'Six factors affecting option prices',
@@ -9460,10 +9456,10 @@ DATA.deriv.sections.push(
       life:'押「下週溫度剛好在 25 度附近」：猜中賺最多，猜錯也只虧一點點。',
       terms:[['butterfly spread','蝴蝶價差']],
       ex:'A butterfly spread involves buying calls with strikes K1 and K3 and selling two calls with strike K2; it profits if the stock price stays close to K2.' },
-    { id:'f12g', t:'日曆價差與對角價差', en:'Calendar and diagonal spreads',
-      plain:'日曆價差：同一個履約價，賣短期的、買長期的。短期到期時股價接近 K 就賺；跑太遠會小虧。對角價差：履約價和到期日都不同。',
+    { id:'f12g', t:'日曆價差', en:'Calendar spreads',
+      plain:'日曆價差：同一個履約價，賣短期的、買長期的，用 call 或 put 都可以。短期到期時股價接近 K 就賺；跑太遠會小虧，獲利圖像像蝴蝶價差。',
       life:'同樣是「100 元買票」的權利，把下週到期的賣給別人、自己留一張下個月到期的。下週如果票價剛好在 100 附近，別人的權利幾乎沒用，你手上的還值錢。',
-      terms:[['calendar spread','日曆價差'],['diagonal spread','對角價差'],['horizontal spread','水平價差']],
+      terms:[['calendar spread','時間價差（日曆價差）'],['reverse calendar spread','反向日曆價差']],
       ex:'A calendar spread is created by selling a short-maturity option and buying a longer-maturity option with the same strike; it profits if the stock price is close to K when the short option expires.' },
     { id:'f12h', t:'跨式 Straddle', en:'Straddles',
       plain:'買同履約價、同到期日的 call 和 put。賭「會大漲或大跌，但不知道方向」。股價停在 K 附近時虧最多（兩個權利金）。兩個損益兩平點：K ± 總權利金。',
@@ -9504,54 +9500,38 @@ DATA.deriv.sections.push(
       plain:'往回推時，每個節點取「立刻履約的收益」和「繼續持有的價值」中比較大的。美式 put 常在下跌的節點提早履約，所以價格比歐式 put 高。',
       life:'每一站都問一次：現在下車拿錢比較好，還是繼續坐？',
       terms:[['early exercise','提早履約']],
-      ex:'For an American option, the value at each node is the greater of the value from immediate exercise and the value from continuing to hold the option.' },
-    { id:'f13g', t:'用波動度決定 u 和 d', en:'Matching volatility with u and d',
-      plain:'u = e<sup>σ√Δt</sup>、d = 1/u = e<sup>−σ√Δt</sup>（CRR）。不管在真實世界還是風險中立世界，波動度一樣，只有期望報酬不同。',
-      life:'波動度越大，每一步可能漲跌的幅度就越大，樹「張得越開」。',
-      terms:[['Cox–Ross–Rubinstein','CRR 模型'],['volatility','波動度']],
-      ex:'The parameters u = e^(σ√Δt) and d = 1/u match the stock price volatility; volatility is the same in the real world and in the risk-neutral world.' },
-    { id:'f13h', t:'步數越多，越接近 BSM', en:'Increasing the number of steps',
-      plain:'實務上會切成 30 步以上。步數越多、Δt 越小，二元樹的答案越接近 Black–Scholes–Merton 的答案。n 步的樹最後一排有 n + 1 個節點。',
-      life:'用很多小階梯來畫斜坡，階梯越細越像真正的斜坡。',
-      ex:'As the number of time steps increases, the binomial tree price converges to the Black–Scholes–Merton price.' },
-    { id:'f13i', t:'其他標的：指數、外幣、期貨', en:'Options on indices, currencies and futures',
-      plain:'只要改 p 裡的成長率 a：股價指數 a = e<sup>(r − q)Δt</sup>（q 是股利率）；外幣 a = e<sup>(r − r<sub>f</sub>)Δt</sup>；期貨 a = 1（期貨不用錢就能進場，風險中立下期望報酬為 0）。p = (a − d)/(u − d)。',
-      life:'標的本身會不會「生利息」決定它在風險中立世界長多快：指數有股利、外幣有外國利率、期貨不用本錢所以不長。',
-      ex:'For trees on other assets, p = (a − d)/(u − d) where a = e^((r − q)Δt) for an index, e^((r − rf)Δt) for a currency, and a = 1 for a futures contract.' }
+      ex:'For an American option, the value at each node is the greater of the value from immediate exercise and the value from continuing to hold the option.' }
   ]}
 );
 
 // 每張卡的完整重點
 (() => {
   const B = {
-    f11a: '<ul><li>六個因素：<b>S0 股價、K 履約價、T 到期時間、σ 波動度、r 無風險利率、D 股利</b>。</li><li>增加時的影響（其他不變）：<br>S0：call ↑、put ↓<br>K：call ↓、put ↑<br>T：美式 call ↑、美式 put ↑；歐式通常 ↑ 但不一定<br>σ：call ↑、put ↑<br>r：call ↑、put ↓<br>D：call ↓、put ↑</li><li>記法：<b>call 和股價同方向</b>，會讓股價變低的（K 高、股利多）都對 call 不利；<b>put 全部反過來，只有 σ 一樣</b>。</li></ul>',
+    f11a: '<ul><li>六個因素：<b>S0 股價、K 履約價、T 到期時間、σ 波動度、r 無風險利率、D 股利</b>。</li><li>增加時的影響（其他不變）：<br>S0：call ↑、put ↓<br>K：call ↓、put ↑<br>T：美式 call ↑、美式 put ↑；歐式通常 ↑ 但不一定<br>σ：call ↑、put ↑<br>r：call ↑、put ↓<br>D：call ↓、put ↑</li><li><b>σ 波動度</b>：把每天股價取 log return ln(S<sub>t</sub>/S<sub>t−1</sub>)，算標準差，再<b>年化</b>。</li><li>記法：<b>call 和股價同方向</b>，會讓股價變低的（K 高、股利多）都對 call 不利；<b>put 全部反過來，只有 σ 一樣</b>。</li></ul>',
     f11b: '<ul><li><b>美式</b>：長期的包含短期的所有履約機會 → 價值<b>不會比較低</b>。</li><li><b>歐式</b>：只能在到期日履約。例：一個月後到期和兩個月後到期的 call，第 6 週有一筆大股利 → 股價會掉，<b>短期的 call 可能比較值錢</b>。</li><li>沒有股利時，歐式 call 也會隨 T 增加而變貴（之後會看到它跟美式一樣）。</li></ul>',
     f11c: '<ul><li><b>波動度 σ</b>：股價變動的不確定性。對持有股票的人來說，好壞互相抵消；對選擇權買方來說，<b>好的情況收益無上限，壞的情況最多虧權利金</b> → σ ↑ 時 call 和 put 都 ↑。</li><li><b>利率 r</b>：r ↑ 時，①股票期望成長率變高；②未來現金流折現變小。對 call（未來要<b>付</b> K）有利 → call ↑；對 put（未來<b>收</b> K）不利 → put ↓。</li><li>注意：這是「其他條件不變」下的效果。現實中利率上升常伴隨股價下跌，兩個效果可能抵消。</li></ul>',
     f11d: '<ul><li><b>上限</b>：c ≤ S0、C ≤ S0（買的權利不會比股票貴）；P ≤ K（最多拿 K）；p ≤ Ke<sup>−rT</sup>（歐式只能到期拿 K，折現）。</li><li><b>Call 下限（無股利）</b>：組合 A＝1 個 call ＋ Ke<sup>−rT</sup> 現金；組合 B＝1 股。到期 A = max(S<sub>T</sub>, K) ≥ B = S<sub>T</sub> → <b>c ≥ S0 − Ke<sup>−rT</sup></b>，又 c ≥ 0。</li><li><b>Put 下限（無股利）</b>：組合 C＝1 個 put ＋ 1 股；組合 D＝Ke<sup>−rT</sup> 現金。到期 C = max(S<sub>T</sub>, K) ≥ D = K → <b>p ≥ Ke<sup>−rT</sup> − S0</b>，又 p ≥ 0。</li><li>例：S0 = 50、K = 45、r = 6%、T = 0.5 → c ≥ 50 − 45e<sup>−0.03</sup> = 6.33。</li></ul>',
-    f11e: '<ul><li><b>Call 低於下限</b>（c &lt; S0 − Ke<sup>−rT</sup>）：放空 1 股拿到 S0 → 買 call → 剩下的 S0 − c 存起來。到期有 (S0 − c)e<sup>rT</sup> &gt; K。<br>S<sub>T</sub> &gt; K：用 K 履約買股還券；S<sub>T</sub> &lt; K：在市場用更便宜的價格買股還券。<b>兩種情況都賺</b>。</li><li><b>Put 低於下限</b>（p &lt; Ke<sup>−rT</sup> − S0）：借 S0 + p 買 1 股和 put。到期要還 (S0 + p)e<sup>rT</sup> &lt; K。<br>S<sub>T</sub> &lt; K：履約用 K 賣股；S<sub>T</sub> &gt; K：直接在市場賣更高價。還完錢一定有剩。</li><li>原則：<b>買被低估的，賣被高估的，用股票和借貸把風險抵銷</b>。</li></ul>',
-    f11f: '<ul><li><b>c + Ke<sup>−rT</sup> = p + S0</b>（歐式、無股利、同一個 K 和 T）。</li><li>證明：到期時<br>S<sub>T</sub> &gt; K：左邊 = (S<sub>T</sub> − K) + K = S<sub>T</sub>；右邊 = 0 + S<sub>T</sub> = S<sub>T</sub><br>S<sub>T</sub> &lt; K：左邊 = 0 + K = K；右邊 = (K − S<sub>T</sub>) + S<sub>T</sub> = K<br>到期都等於 max(S<sub>T</sub>, K)，歐式不能提早履約 → 今天價值也一定相等。</li><li><b>套利</b>：左邊便宜 → 買 call、存 Ke<sup>−rT</sup>，賣 put、放空股票；右邊便宜 → 買 put、買股票，賣 call、借 Ke<sup>−rT</sup>。</li><li>例：c = 4、S0 = 40、K = 40、r = 8%、T = 0.5 → p = 4 + 40e<sup>−0.04</sup> − 40 = 2.43。</li><li>移項看合成部位：<b>股票＋put ＝ call＋債券</b>（保護性賣權＝保本買權）；<b>股票＋賣 call ＝ 債券＋賣 put</b>。</li></ul>',
+    f11e: '<ul><li><b>Call 低於下限</b>（c &lt; S0 − Ke<sup>−rT</sup>）：放空 1 股拿到 S0 → 買 call → 剩下的 S0 − c 存起來。到期有 (S0 − c)e<sup>rT</sup> &gt; K。<br>S<sub>T</sub> &gt; K：用 K 履約買股還券；S<sub>T</sub> &lt; K：在市場用更便宜的價格買股還券。<b>兩種情況都賺</b>。</li><li><b>Put 低於下限</b>（p &lt; Ke<sup>−rT</sup> − S0）：借 S0 + p 買 1 股和 put。到期要還 (S0 + p)e<sup>rT</sup> &lt; K。<br>S<sub>T</sub> &lt; K：履約用 K 賣股；S<sub>T</sub> &gt; K：直接在市場賣更高價。還完錢一定有剩。</li><li>例（call）：c = 3、S0 = 20、K = 18、r = 10%、T = 1 → 下限 20 − 18e<sup>−0.1</sup> = 3.71 &gt; 3 → 有套利。<br>t = 0：買 call −3、賣股票 +20、存起來 −17。<br>t = T：存款變 17e<sup>0.1</sup> = 18.79。S<sub>T</sub> &gt; 18：履約用 18 買股還券，淨賺 0.79；S<sub>T</sub> &lt; 18（例如 17）：市價買股還券，淨賺 1.79。</li><li>例（put）：p = 1、S0 = 37、K = 40、r = 5%、T = 0.5 → 下限 40e<sup>−0.025</sup> − 37 = 2.01 &gt; 1 → 有套利。<br>t = 0：借 38 買 put（1）和股票（37）。t = T：要還 38e<sup>0.025</sup> = 38.96。S<sub>T</sub> &lt; 40：履約用 40 賣股，淨賺 1.04；S<sub>T</sub> &gt; 40（例如 42）：市價賣股，淨賺 3.04。</li><li>原則：<b>買低賣高</b>，用股票和借貸把風險抵銷；寫答案時列 t = 0、t = T 兩欄的表格，兩種情況淨額都 &gt; 0。</li></ul>',
+    f11f: '<ul><li><b>c + Ke<sup>−rT</sup> = p + S0</b>（歐式、無股利、同一個 K 和 T）。</li><li>證明：到期時<br>S<sub>T</sub> &gt; K：左邊 = (S<sub>T</sub> − K) + K = S<sub>T</sub>；右邊 = 0 + S<sub>T</sub> = S<sub>T</sub><br>S<sub>T</sub> &lt; K：左邊 = 0 + K = K；右邊 = (K − S<sub>T</sub>) + S<sub>T</sub> = K<br>到期都等於 max(S<sub>T</sub>, K)，歐式不能提早履約 → 今天價值也一定相等。</li><li><b>套利</b>：左邊便宜 → 買 call、存 Ke<sup>−rT</sup>，賣 put、放空股票；右邊便宜 → 買 put、買股票，賣 call、借 Ke<sup>−rT</sup>。</li><li>例：c = 4、S0 = 40、K = 40、r = 8%、T = 0.5 → p = 4 + 40e<sup>−0.04</sup> − 40 = 2.43。</li><li>套利例：c = 3、S0 = 31、K = 30、r = 10%、T = 0.25 → c + Ke<sup>−rT</sup> = 32.26。<br>p = 2.25：p + S0 = 33.25 &gt; 32.26 → 買 call、賣 put、放空股票，把 30.25 存 3 個月變 31.02，到期用 30 買回股票（不管誰履約），淨賺 1.02。<br>p = 1：p + S0 = 32 &lt; 32.26 → 買 put、買股票、賣 call，借 29，到期還 29.73，用 30 賣出股票，淨賺 0.27。</li><li>移項看合成部位：<b>股票＋put ＝ call＋債券</b>（保護性賣權＝保本買權）；<b>股票＋賣 call ＝ 債券＋賣 put</b>。</li></ul>',
     f11g: '<ul><li>美式可以提早履約，平價的等號不成立，只剩不等式：<br><b>S0 − K ≤ C − P ≤ S0 − Ke<sup>−rT</sup></b>（無股利）</li><li>有股利：<b>S0 − D − K ≤ C − P ≤ S0 − Ke<sup>−rT</sup></b>。</li><li>例：S0 = 20、K = 20、r = 5%、T = 1 → 0 ≤ C − P ≤ 20 − 19.02 = 0.98。</li><li>如果已知 C，就能算出 P 的範圍：C − (S0 − Ke<sup>−rT</sup>) ≤ P ≤ C − (S0 − K)。</li></ul>',
-    f11h: '<ul><li>提早履約的兩個損失：<br>① <b>保險價值</b>：持有 call 時，股價跌破 K 可以不買；先履約就變成持有股票，失去保護。<br>② <b>貨幣時間價值</b>：K 越晚付越好，可以多賺利息。</li><li>用下限看：C ≥ c ≥ S0 − Ke<sup>−rT</sup> &gt; S0 − K（r &gt; 0）→ call 的價值<b>永遠大於</b>立刻履約的收益 S0 − K → 賣掉 call 比履約划算。</li><li>結論：<b>無股利股票的美式 call 價值 C = 歐式 c</b>。</li><li>如果覺得股價太高、想鎖利潤：賣 call，或放空股票，都比履約好。</li></ul>',
-    f11i: '<ul><li>極端例子：K = 10、股價幾乎 0 → 立刻履約拿 10；股價不可能再更低，等下去只會<b>少賺 K 的利息</b>。</li><li>一般原則：S0 越低、r 越高、σ 越低 → 越可能值得提早履約。</li><li>所以美式 put 的價格 P ≥ p，並且 P ≥ K − S0（任何時候都可以立刻履約），曲線會在某個股價以下直接等於 K − S0。</li><li>歐式 put 深價內時，價格可能<b>低於</b>內含價值 K − S0（下限是 Ke<sup>−rT</sup> − S0）。</li></ul>',
+    f11h: '<ul><li>提早履約的兩個損失：<br>① <b>保險價值</b>：持有 call 時，股價跌破 K 可以不買；先履約就變成持有股票，失去保護。<br>② <b>貨幣時間價值</b>：K 越晚付越好，可以多賺利息。</li><li>用下限看：C ≥ c ≥ S0 − Ke<sup>−rT</sup> &gt; S0 − K（r &gt; 0）→ call 的價值<b>永遠大於</b>立刻履約的收益 S0 − K → 賣掉 call 比履約划算。</li><li>結論：<b>無股利股票的美式 call 價值 C = 歐式 c</b>。</li><li>例：S0 = 100、K = 60、T = 0.25。想繼續持有股票 → 3 個月後再履約（晚付 60 有利息，股價跌了還能不買）；不想持有 → 直接賣掉 call，拿到的比 100 − 60 = 40 多（還有時間價值）。</li></ul>',
+    f11i: '<ul><li>極端例子：K = 10、S0 = 0、r = 10%、T = 0.25 → 立刻履約拿 10；股價不可能再更低，等下去只會<b>少賺 K 的利息</b>。</li><li>一般原則：S0 越低、r 越高、σ 越低 → 越可能值得提早履約。</li><li>所以美式 put 的價格 P ≥ p，並且 P ≥ K − S0（任何時候都可以立刻履約），曲線會在某個股價以下直接等於 K − S0。</li><li>歐式 put 深價內時，價格可能<b>低於</b>內含價值 K − S0（下限是 Ke<sup>−rT</sup> − S0）。</li></ul>',
     f11j: '<ul><li>D＝選擇權期間股利的現值，<b>以除息日</b>折現。</li><li>下限：<b>c ≥ S0 − D − Ke<sup>−rT</sup></b>；<b>p ≥ D + Ke<sup>−rT</sup> − S0</b>。</li><li>平價：<b>c + D + Ke<sup>−rT</sup> = p + S0</b>。<br>例：c = 5、S0 = 50、K = 50、D = 1、r = 6%、T = 1 → p = 5 + 1 + 47.09 − 50 = 3.09。</li><li>美式：S0 − D − K ≤ C − P ≤ S0 − Ke<sup>−rT</sup>。</li><li>提早履約：有股利時美式 call <b>只可能在除息日前一刻</b>提早履約，其他時間都不會。</li></ul>',
-    f12a: '<ul><li>結構：<b>零息債券＋at-the-money call</b>。例：本金 1,000、3 年、r = 6% → 債券現值 1,000e<sup>−0.18</sup> = 835.27，剩 164.73 可以買選擇權。</li><li>如果 call 太貴（例如利率很低、波動很大），銀行可以調整：<b>提高履約價、限制最高報酬（cap）、加入平均價格、加入 knock-out</b>等，讓選擇權便宜一點。</li><li>投資人放棄的是：本金這段期間的利息（拿來買選擇權了）。</li><li>利率越高、債券越便宜 → 能買的選擇權越多 → 商品越好設計。</li></ul>',
+    f12a: '<ul><li>例：投資人付 $1,000，拿到 <b>3 年期、面額 $1,000 的零息債券</b>＋<b>3 年期、價平的股票組合 call</b>。r = 6% 時債券只值 1,000e<sup>−0.18</sup> = <b>$835.27</b>，多付的 <b>$164.73</b> 就是 call 的價格 → <b>等於犧牲利息，換了一個選擇權</b>。</li><li><b>表面的保本</b>：組合漲破 $1,000 → 履約，拿面額＋call 的收益；跌破 → 不履約，還是拿回 $1,000。</li><li><b>實際的風險</b>：原本可以穩穩拿到的 $164.73 投入了風險性投資，不履約就白白浪費。投資人也不清楚發行者的評價和成本（整組成本可能低於 $1,000，等於賣貴了），還有<b>發行者違約風險</b>。</li><li><b>讓發行者獲利縮水的因素</b>：實際<b>股利下降</b>、<b>波動度上升</b>（call 變貴）；<b>利率下跌</b>（債券變貴，剩下能買 call 的錢變少）。</li><li><b>發行者反制</b>：①提高履約價（價外 call）；②讓上方利益受限（改成 bull spread）；③加 <b>knock-out</b> 條款（碰到某價格 call 失效）；④用<b>平均價格</b>算收益；⑤<b>拉長到期日</b>（債券現值變小，能買 call 的錢變多）。</li></ul>',
     f12b: '<ul><li><b>Covered call 掩護性買權</b>＝long 股票＋short call。股票保護了 short call 的上漲風險。利潤圖像＝short put。</li><li><b>反向</b>：short 股票＋long call ＝ long put 的圖形。</li><li><b>Protective put 保護性賣權</b>＝long 股票＋long put。利潤圖像＝long call。</li><li><b>反向</b>：short 股票＋short put ＝ short call 的圖形。</li><li>用平價記：p + S0 = c + Ke<sup>−rT</sup> + D → 股票＋put ＝ call＋現金；S0 − c = Ke<sup>−rT</sup> + D − p → 股票−call ＝ 現金−put。</li></ul>',
-    f12c: '<ul><li><b>用 call</b>：買 K1 call、賣 K2 call（K1 &lt; K2），期初<b>付錢</b>（K1 的 call 比較貴）。</li><li>到期收益：<br>S<sub>T</sub> ≤ K1：0<br>K1 &lt; S<sub>T</sub> &lt; K2：S<sub>T</sub> − K1<br>S<sub>T</sub> ≥ K2：K2 − K1</li><li>例：買 30 call 付 3、賣 35 call 收 1 → 淨成本 2。S<sub>T</sub> = 37：收益 5、利潤 3；最大損失 2、最大利潤 3。</li><li><b>用 put</b>：買 K1 put、賣 K2 put，期初<b>收錢</b>，到期收益在 −(K2 − K1) 到 0 之間。</li><li>三種類型：兩個都價外（最便宜、最積極）、一個價內一個價外、兩個都價內（最保守）。</li></ul>',
+    f12c: '<ul><li><b>用 call</b>：買 K1 call、賣 K2 call（K1 &lt; K2），期初<b>付錢</b>（K1 的 call 比較貴）。</li><li>到期收益：<br>S<sub>T</sub> ≤ K1：0<br>K1 &lt; S<sub>T</sub> &lt; K2：S<sub>T</sub> − K1<br>S<sub>T</sub> ≥ K2：K2 − K1</li><li>例：買 30 call 付 3、賣 35 call 收 1 → 淨成本 2。S<sub>T</sub> = 37：收益 5、利潤 3；最大損失 2、最大利潤 3。</li><li><b>用 put</b>：買 K1 put、賣 K2 put，期初<b>收錢</b>（P2 &gt; P1），到期收益在 −(K2 − K1) 到 0 之間。</li><li><b>兩種多頭價差的期初現金流差多少？</b>用平價 c1 + K1e<sup>−rT</sup> = p1 + S0、c2 + K2e<sup>−rT</sup> = p2 + S0 相減：(−C1 + C2) − (−P1 + P2) = −(K2 − K1)e<sup>−rT</sup> → <b>bull call spread 比 bull put spread 多花 (K2 − K1)e<sup>−rT</sup></b>。</li><li>三種類型：兩個都價外（最便宜、最積極）、一個價內一個價外、兩個都價內（最保守）。</li></ul>',
     f12d: '<ul><li><b>用 put</b>：買 K2 put、賣 K1 put（K1 &lt; K2），期初<b>付錢</b>。</li><li>到期收益：<br>S<sub>T</sub> ≥ K2：0<br>K1 &lt; S<sub>T</sub> &lt; K2：K2 − S<sub>T</sub><br>S<sub>T</sub> ≤ K1：K2 − K1</li><li><b>用 call</b>：買 K2 call、賣 K1 call，期初<b>收錢</b>，到期收益在 −(K2 − K1) 到 0 之間。</li><li>和多頭價差一樣：用價差把成本壓低，換來獲利上限。</li></ul>',
     f12e: '<ul><li>Box spread ＝ 多頭 call 價差（K1、K2）＋空頭 put 價差（K1、K2）。</li><li>到期收益<b>永遠 = K2 − K1</b>：<br>S<sub>T</sub> ≥ K2：call 價差 K2 − K1、put 價差 0<br>K1 &lt; S<sub>T</sub> &lt; K2：(S<sub>T</sub> − K1) + (K2 − S<sub>T</sub>) = K2 − K1<br>S<sub>T</sub> ≤ K1：0 + (K2 − K1)</li><li>所以今天價值 = <b>(K2 − K1)e<sup>−rT</sup></b>。例：K1 = 50、K2 = 60、r = 5%、T = 1 → 9.51。</li><li>市價低於理論價 → 買進 box；高於 → 賣出 box。<b>只對歐式成立</b>；美式可能被提早履約，賣 box 有風險。</li></ul>',
-    f12f: '<ul><li>買 1 個 K1 call、買 1 個 K3 call、賣 2 個 K2 call，K2 通常是 K1 和 K3 的中點。期初要付一小筆錢。</li><li>到期收益（K2 在中點）：<br>S<sub>T</sub> ≤ K1：0<br>K1 &lt; S<sub>T</sub> ≤ K2：S<sub>T</sub> − K1<br>K2 &lt; S<sub>T</sub> &lt; K3：K3 − S<sub>T</sub><br>S<sub>T</sub> ≥ K3：0</li><li>例：K = 50、55、60，S<sub>T</sub> = 57 → (57 − 50) − 2 × (57 − 55) = 3。最大收益在 S<sub>T</sub> = 55：5。</li><li>也可以用 put 做：買 K1 put、K3 put，賣 2 個 K2 put，結果一樣（由平價）。</li><li>反向（賣出蝴蝶）：預期會大動時用。</li></ul>',
-    f12g: '<ul><li><b>Calendar spread</b>：同 K，<b>賣短期、買長期</b>。長期的比較貴 → 期初付錢。</li><li>短期選擇權到期時（假設長期的那時賣掉）：<br>S<sub>T</sub> 接近 K：短期的幾乎 0、長期的還有時間價值 → <b>賺</b><br>S<sub>T</sub> 遠高或遠低於 K：兩個價值接近 → 小虧</li><li>Neutral（K 接近現價）、bullish（K 較高）、bearish（K 較低）。</li><li>反向 calendar：買短期、賣長期，股價大動時賺。</li><li><b>Diagonal spread</b>：K 和到期日都不同。<b>Vertical</b>（bull、bear）：不同 K、同到期日。</li></ul>',
-    f12h: '<ul><li>買 1 個 call ＋ 1 個 put，<b>同 K、同到期日</b>。</li><li>到期收益 = |S<sub>T</sub> − K|；利潤 = |S<sub>T</sub> − K| − (c + p)。</li><li>例：K = 40、c = 4、p = 3 → 成本 7。S<sub>T</sub> = 50：利潤 3；S<sub>T</sub> = 40：虧 7（最大損失）。損益兩平：<b>33 和 47</b>。</li><li>適合：預期有重大消息（併購、財報、官司），但不知道方向。</li><li>注意：如果市場也預期會大動，選擇權價格已經很貴，straddle 不一定賺。</li><li><b>賣出跨式</b>（top straddle）：股價不太動時賺權利金，但大漲時損失<b>無限</b>，風險很高。</li></ul>',
-    f12i: '<ul><li><b>Strip</b>＝1 call＋2 puts（同 K、同 T）：賭大波動，覺得<b>跌</b>比較可能。</li><li><b>Strap</b>＝2 calls＋1 put：賭大波動，覺得<b>漲</b>比較可能。</li><li><b>Strangle</b>＝買 K1 put＋買 K2 call（K1 &lt; K2，通常兩個都價外）：<br>S<sub>T</sub> ≤ K1：收益 K1 − S<sub>T</sub><br>K1 &lt; S<sub>T</sub> &lt; K2：0<br>S<sub>T</sub> ≥ K2：S<sub>T</sub> − K2</li><li>例：45 put＋55 call，成本 3：S<sub>T</sub> = 60 → 利潤 2；S<sub>T</sub> = 50 → 虧 3。兩平 42 和 58。</li><li>Strangle 比 straddle 便宜，但股價要動<b>更遠</b>才賺；K 拉得越開，越便宜、越需要大波動。賣出 strangle 的風險同樣無限。</li><li>Other payoffs：如果每個履約價都有歐式選擇權，理論上可以組合出任何到期收益形狀（用蝴蝶價差拼出小尖塔）。</li></ul>',
-    f13a: '<ul><li>假設：股價一步後只有兩種：S0u 或 S0d（u &gt; 1、d &lt; 1）。選擇權對應 f<sub>u</sub>、f<sub>d</sub>。</li><li>組合：<b>long Δ 股＋short 1 個選擇權</b>。讓兩種結果相等：S0uΔ − f<sub>u</sub> = S0dΔ − f<sub>d</sub> → <b>Δ = (f<sub>u</sub> − f<sub>d</sub>)/(S0u − S0d)</b>。</li><li>無風險 → 今天成本 S0Δ − f = 到期價值 × e<sup>−rΔt</sup>，解出 f。</li><li>例：S0 = 40、u = 1.2、d = 0.8、K = 42、r = 6%、Δt = 0.5。<br>S0u = 48 → f<sub>u</sub> = 6；S0d = 32 → f<sub>d</sub> = 0<br>Δ = 6/16 = 0.375；到期組合價值 48 × 0.375 − 6 = 32 × 0.375 = 12<br>今天價值 12e<sup>−0.03</sup> = 11.645 = 40 × 0.375 − f → <b>f = 3.355</b></li></ul>',
-    f13b: '<ul><li><b>Δ = 選擇權價格變動 ÷ 股價變動</b>。</li><li>建立無風險組合時，每賣 1 個 call 要買 Δ 股——這叫 <b>delta hedging</b>。</li><li>Call：0 ≤ Δ ≤ 1；put：−1 ≤ Δ ≤ 0（股價漲、put 跌）。</li><li>二元樹中每個節點的 Δ 都不同。例：二期樹裡上漲節點的 Δ 可能是 0.7、下跌節點是 0 → 避險部位要<b>隨時間調整</b>（動態避險）。</li></ul>',
-    f13c: '<ul><li>把一期公式整理：<b>f = e<sup>−rΔt</sup>[p f<sub>u</sub> + (1 − p) f<sub>d</sub>]</b>，其中 <b>p = (e<sup>rΔt</sup> − d)/(u − d)</b>。</li><li>p 可以解釋成「風險中立世界的上漲機率」：在這個機率下，股票期望價格 pS0u + (1 − p)S0d = S0e<sup>rΔt</sup>，也就是股票期望報酬＝無風險利率。</li><li><b>風險中立評價</b>：①假設所有資產期望報酬 = r；②算選擇權的期望收益；③用 r 折現。結果在真實世界也成立。</li><li>例：u = 1.1、d = 0.9、r = 4%、Δt = 0.25 → p = (e<sup>0.01</sup> − 0.9)/0.2 = 0.5503。</li><li>無套利條件：d &lt; e<sup>rΔt</sup> &lt; u，否則 p 不在 0 和 1 之間。</li></ul>',
+    f12f: '<ul><li>買 1 個 K1 call、買 1 個 K3 call、賣 2 個 K2 call，K2 通常是 K1 和 K3 的中點。期初要付一小筆錢。</li><li>到期收益（K2 在中點）：<br>S<sub>T</sub> ≤ K1：0<br>K1 &lt; S<sub>T</sub> ≤ K2：S<sub>T</sub> − K1<br>K2 &lt; S<sub>T</sub> &lt; K3：K3 − S<sub>T</sub><br>S<sub>T</sub> ≥ K3：0</li><li>例：K = 50、55、60，S<sub>T</sub> = 57 → (57 − 50) − 2 × (57 − 55) = 3。最大收益在 S<sub>T</sub> = 55：5。</li><li>也可以用 put 做：買 K1 put、K3 put，賣 2 個 K2 put，收益圖一樣。由平價（K1 + K3 = 2K2）：<b>用 call 做和用 put 做的成本相同</b>。</li><li>反向（賣出蝴蝶）：預期會大動時用。</li></ul>',
+    f12g: '<ul><li><b>Calendar spread</b>：同 K，<b>賣短期、買長期</b>。長期的比較貴 → 期初付錢。</li><li>短期選擇權到期時（假設長期的那時賣掉）：<br>S<sub>T</sub> 接近 K：短期的幾乎 0、長期的還有時間價值 → <b>賺</b><br>S<sub>T</sub> 遠高或遠低於 K：兩個價值接近 → 小虧</li><li>用 put 做（賣短期 put、買長期 put）圖像一樣。</li><li><b>Neutral</b>：K ≈ S0；<b>bullish</b>：K &gt; S0；<b>bearish</b>：K &lt; S0。</li><li><b>Reverse calendar spread</b>：買短期、賣長期，股價大動時賺。</li></ul>',
+    f12h: '<ul><li>買 1 個 call ＋ 1 個 put，<b>同 K、同到期日</b>。</li><li>到期收益 = |S<sub>T</sub> − K|；利潤 = |S<sub>T</sub> − K| − (c + p)。</li><li>例：K = 40、c = 4、p = 3 → 成本 7。S<sub>T</sub> = 50：利潤 3；S<sub>T</sub> = 40：虧 7（最大損失）。損益兩平：<b>33 和 47</b>。</li><li>適合：預期有重大消息（併購、財報、官司），但不知道方向。</li><li>注意：如果市場也預期會大動，選擇權價格已經很貴，straddle 不一定賺。</li><li>買進跨式叫 <b>bottom straddle</b>（straddle purchase）。<b>賣出跨式</b>叫 <b>top straddle</b>（straddle write）：股價不太動時賺權利金，但大漲時損失<b>無限</b>，風險很高。</li></ul>',
+    f12i: '<ul><li><b>Strip</b>＝1 call＋2 puts（同 K、同 T）：賭大波動，覺得<b>跌</b>比較可能。</li><li><b>Strap</b>＝2 calls＋1 put：賭大波動，覺得<b>漲</b>比較可能。</li><li><b>Strangle</b>＝買 K1 put＋買 K2 call（K1 &lt; K2，通常兩個都價外）：<br>S<sub>T</sub> ≤ K1：收益 K1 − S<sub>T</sub><br>K1 &lt; S<sub>T</sub> &lt; K2：0<br>S<sub>T</sub> ≥ K2：S<sub>T</sub> − K2</li><li>例：45 put＋55 call，成本 3：S<sub>T</sub> = 60 → 利潤 2；S<sub>T</sub> = 50 → 虧 3。兩平 42 和 58。</li><li>Strangle 比 straddle 便宜，但股價要動<b>更遠</b>才賺；K 拉得越開，越便宜、越需要大波動。買進勒式也叫 <b>bottom vertical combination</b>；賣出勒式叫 <b>top vertical combination</b>，風險同樣無限。</li><li>為什麼勒式比較便宜？跨式成本 C<sub>K</sub> + P<sub>K</sub>，勒式 C<sub>K2</sub> + P<sub>K1</sub>；K1 &lt; K &lt; K2，所以 C<sub>K</sub> &gt; C<sub>K2</sub>、P<sub>K</sub> &gt; P<sub>K1</sub>。</li></ul>',
+    f13a: '<ul><li>假設：股價一步後只有兩種：S0u 或 S0d（u &gt; 1、d &lt; 1）。選擇權對應 f<sub>u</sub>、f<sub>d</sub>。</li><li>組合：<b>long Δ 股＋short 1 個選擇權</b>。讓兩種結果相等：S0uΔ − f<sub>u</sub> = S0dΔ − f<sub>d</sub> → <b>Δ = (f<sub>u</sub> − f<sub>d</sub>)/(S0u − S0d)</b>。</li><li>無風險 → 今天成本 S0Δ − f = 到期價值 × e<sup>−rΔt</sup>，解出 f。</li><li>例：S0 = 20，3 個月後 22 或 18，K = 21、r = 12%。Δ = (1 − 0)/(22 − 18) = 0.25；組合 3 個月後 22 × 0.25 − 1 = 4.5，今天 4.5e<sup>−0.03</sup> = 4.367 = 20 × 0.25 − f → <b>f = 0.633</b>。<br>另一個例子：S0 = 40、u = 1.2、d = 0.8、K = 42、r = 6%、Δt = 0.5。<br>S0u = 48 → f<sub>u</sub> = 6；S0d = 32 → f<sub>d</sub> = 0<br>Δ = 6/16 = 0.375；到期組合價值 48 × 0.375 − 6 = 32 × 0.375 = 12<br>今天價值 12e<sup>−0.03</sup> = 11.645 = 40 × 0.375 − f → <b>f = 3.355</b></li></ul>',
+    f13b: '<ul><li><b>Δ = 選擇權價格變動 ÷ 股價變動</b>。</li><li>建立無風險組合時，每賣 1 個 call 要買 Δ 股——這叫 <b>delta hedging</b>。</li><li>Call：0 ≤ Δ ≤ 1；put：−1 ≤ Δ ≤ 0（股價漲、put 跌）。</li><li>二元樹中每個節點的 Δ 都不同。例：S0 = 20、u = 1.1、d = 0.9、K = 21 的二期 call：上漲節點 Δ = (3.2 − 0)/(24.2 − 19.8) = 0.7273；下跌節點 Δ = 0；今天 Δ = (2.0257 − 0)/(22 − 18) = 0.5064 → 避險部位要<b>隨時間調整</b>。</li><li>Δ 就是選擇權價格對股價曲線的<b>斜率</b>。</li></ul>',
+    f13c: '<ul><li>把一期公式整理：<b>f = e<sup>−rΔt</sup>[p f<sub>u</sub> + (1 − p) f<sub>d</sub>]</b>，其中 <b>p = (e<sup>rΔt</sup> − d)/(u − d)</b>。</li><li>p 可以解釋成「風險中立世界的上漲機率」：在這個機率下，股票期望價格 pS0u + (1 − p)S0d = S0e<sup>rΔt</sup>，也就是股票期望報酬＝無風險利率。</li><li><b>風險中立評價</b>：①假設所有資產期望報酬 = r；②算選擇權的期望收益；③用 r 折現。結果在真實世界也成立。</li><li>求 p 的第二種方法：風險中立世界裡股票也只賺 r → <b>S0e<sup>rΔt</sup> = p·S0u + (1 − p)·S0d</b>。例：20e<sup>0.03</sup> = 22p + 18(1 − p) → p = 0.6523，f = e<sup>−0.03</sup>(0.6523 × 1) = 0.633，和無套利做法一樣。</li><li>寫題目時兩種論證：<b>no-arbitrage</b>（算 Δ → 到期組合價值 → 用 r 折現 → 解出 f）；<b>risk-neutral valuation</b>（算 p → f = e<sup>−rT</sup>E(f<sub>T</sub>)）。</li><li>無套利條件：d &lt; e<sup>rΔt</sup> &lt; u，否則 p 不在 0 和 1 之間。</li></ul>',
     f13d: '<ul><li>公式裡沒有：<b>股票的真實上漲機率 p*、真實期望報酬 μ、投資人的風險偏好</b>。</li><li>直覺：我們是用「已知的股價」去定選擇權的價格（相對評價），股價已經反映了市場對未來的看法和風險偏好。</li><li>如果用真實世界的機率算期望收益，就必須用一個「選擇權的風險調整折現率」——這個折現率很難直接知道，而且通常比股票的還高（call 槓桿大）。</li></ul>',
-    f13e: '<ul><li>每一步時間 Δt，每一步都乘 u 或 d：節點股價 S0u²、S0ud、S0d²（ud 和 du 是同一個節點）。</li><li>步驟：①算最後一排收益；②每個節點用 f = e<sup>−rΔt</sup>[p f<sub>上</sub> + (1 − p) f<sub>下</sub>] 往回推；③推到今天。</li><li>歐式也可以一次算：<b>f = e<sup>−2rΔt</sup>[p² f<sub>uu</sub> + 2p(1 − p) f<sub>ud</sub> + (1 − p)² f<sub>dd</sub>]</b>。</li><li>例：S0 = 50、u = 1.1、d = 0.9、K = 52、r = 4%、Δt = 0.25 → 到期 60.5、49.5、40.5，只有最上面收益 8.5 → f = e<sup>−0.02</sup> × 0.5503² × 8.5 = 2.52。</li></ul>',
-    f13f: '<ul><li>從最後一排往回推，每個中間節點：<b>節點價值 = max(立刻履約收益, e<sup>−rΔt</sup>[p f<sub>上</sub> + (1 − p) f<sub>下</sub>])</b>。今天（第 0 個節點）也要比較。</li><li>例（美式 put）：S0 = 50、u = 1.2、d = 0.8、K = 54、r = 5%、Δt = 1，兩步。p = 0.6282。<br>到期 72、48、32 → 收益 0、6、22<br>上漲節點 S = 60：持有 2.12、履約 0 → 2.12<br>下跌節點 S = 40：持有 11.37、<b>履約 14</b> → 取 14（提早履約）<br>今天：e<sup>−0.05</sup>[0.6282 × 2.12 + 0.3718 × 14] = 6.22 &gt; 履約 4 → <b>美式 put = 6.22</b>（歐式只有 5.29）</li></ul>',
-    f13g: '<ul><li>讓二元樹每一步報酬的變異數 = σ²Δt，得到 <b>u = e<sup>σ√Δt</sup>、d = 1/u = e<sup>−σ√Δt</sup></b>（Cox–Ross–Rubinstein）。</li><li>例：σ = 30%、Δt = 0.25 → u = e<sup>0.15</sup> = 1.1618、d = 0.8607。</li><li><b>真實世界和風險中立世界的 σ 相同</b>，只有期望報酬不同（μ 換成 r），所以不管哪個世界，u、d 公式都一樣（Girsanov 定理）。</li><li>真實世界機率 p* = (e<sup>μΔt</sup> − d)/(u − d)；風險中立 p = (e<sup>rΔt</sup> − d)/(u − d)。</li></ul>',
-    f13h: '<ul><li>兩步、三步的樹只是教學用；實務上至少 <b>30 步</b>。</li><li>n 步的樹：最後一排有 <b>n + 1</b> 個節點，總共有 2<sup>n</sup> 條路徑。</li><li>步數越多，二元樹的歐式價格越接近 <b>Black–Scholes–Merton</b> 的答案（BSM 可以看成無限多步的二元樹）。</li><li>美式選擇權沒有 BSM 公式，實務上就靠二元樹算。</li></ul>',
-    f13i: '<ul><li>通式：<b>p = (a − d)/(u − d)</b>，u = e<sup>σ√Δt</sup>、d = 1/u。</li><li><b>無股利股票</b>：a = e<sup>rΔt</sup></li><li><b>股價指數</b>（股利率 q）：a = e<sup>(r − q)Δt</sup>。例：r = 5%、q = 3%、Δt = 0.5、u = 1.1、d = 0.9 → p = (e<sup>0.01</sup> − 0.9)/0.2 = 0.55。</li><li><b>外幣</b>（外國利率 r<sub>f</sub>）：a = e<sup>(r − r<sub>f</sub>)Δt</sup>（外幣像是付「r<sub>f</sub> 股利率」的資產）。</li><li><b>期貨</b>：進場不用錢，風險中立下期望成長率 = 0 → a = 1，<b>p = (1 − d)/(u − d)</b>。例：u = 1.1、d = 0.9 → p = 0.5。</li></ul>'
+    f13e: '<ul><li>每一步時間 Δt，每一步都乘 u 或 d：節點股價 S0u²、S0ud、S0d²（ud 和 du 是同一個節點）。</li><li>步驟：①算最後一排收益；②每個節點用 f = e<sup>−rΔt</sup>[p f<sub>上</sub> + (1 − p) f<sub>下</sub>] 往回推；③推到今天。</li><li>歐式也可以一次算：<b>f = e<sup>−2rΔt</sup>[p² f<sub>uu</sub> + 2p(1 − p) f<sub>ud</sub> + (1 − p)² f<sub>dd</sub>]</b>。</li><li>例：S0 = 20、u = 1.1、d = 0.9、K = 21、r = 12%、Δt = 0.25 → p = 0.6523；到期 24.2、19.8、16.2 → 收益 3.2、0、0；上漲節點 e<sup>−0.03</sup>(0.6523 × 3.2) = 2.0257；今天 e<sup>−0.03</sup>(0.6523 × 2.0257) = <b>1.2823</b>。歐式和路徑無關，也可以一次算：e<sup>−0.06</sup> × 0.6523² × 3.2 = 1.2823。</li></ul>',
+    f13f: '<ul><li>從最後一排往回推，每個中間節點：<b>節點價值 = max(立刻履約收益, e<sup>−rΔt</sup>[p f<sub>上</sub> + (1 − p) f<sub>下</sub>])</b>。今天（第 0 個節點）也要比較。</li><li>例：S0 = 50、u = 1.2、d = 0.8、K = 52、r = 5%、Δt = 1 → 歐式 put 4.1923；美式在下跌節點（S = 40）履約 12 &gt; 繼續持有 9.4636 → 提早履約，美式 put = <b>5.0894</b>。</li><li>另一例（美式 put）：S0 = 50、u = 1.2、d = 0.8、K = 54、r = 5%、Δt = 1，兩步。p = 0.6282。<br>到期 72、48、32 → 收益 0、6、22<br>上漲節點 S = 60：持有 2.12、履約 0 → 2.12<br>下跌節點 S = 40：持有 11.37、<b>履約 14</b> → 取 14（提早履約）<br>今天：e<sup>−0.05</sup>[0.6282 × 2.12 + 0.3718 × 14] = 6.22 &gt; 履約 4 → <b>美式 put = 6.22</b>（歐式只有 5.29）</li></ul>',
   };
   DATA.deriv.sections.forEach(s => s.cards.forEach(c => { if (B[c.id]) c.body = B[c.id]; }));
 })();
@@ -9593,15 +9573,6 @@ DATA.deriv.formulas.push(
     vars:[{k:'s',s:'S0',v:40,min:1,max:300,step:1},{k:'u',s:'u',v:1.2,min:1.01,max:2,step:0.01},{k:'d',s:'d',v:0.8,min:0.3,max:0.99,step:0.01},{k:'k',s:'K',v:42,min:1,max:300,step:1},{k:'r',s:'r（%）',v:6,min:0,max:20,step:0.5},{k:'t',s:'Δt（年）',v:0.5,min:0.05,max:2,step:0.05}],
     calc:v=>{const Su=v.s*v.u,Sd=v.s*v.d,cu=Math.max(Su-v.k,0),cd=Math.max(Sd-v.k,0),pu=Math.max(v.k-Su,0),pd=Math.max(v.k-Sd,0),g=Math.exp(v.r/100*v.t),p=(g-v.d)/(v.u-v.d);if(p<=0||p>=1)return '這組 u、d、r 不合理（p 要在 0 和 1 之間）';const c=(p*cu+(1-p)*cd)/g,pp=(p*pu+(1-p)*pd)/g;return `S0u = ${fx(Su,4)}、S0d = ${fx(Sd,4)}<br>p = (${fx(g,6)} − ${v.d})/(${v.u} − ${v.d}) = <b>${fx(p,4)}</b><br>Call：fu = ${fx(cu,4)}、fd = ${fx(cd,4)} → f = <b>${fx(c,4)}</b>，Δ = ${fx((cu-cd)/(Su-Sd),4)}<br>Put：fu = ${fx(pu,4)}、fd = ${fx(pd,4)} → f = <b>${fx(pp,4)}</b>，Δ = ${fx((pu-pd)/(Su-Sd),4)}`;},
     oops:['用真實機率算（要用風險中立機率 p）','折現忘了乘 Δt','Δ 的分母是「股價差」，不是 u − d'], exam:'In a one-step binomial tree, p = (e^(rΔt) − d)/(u − d) and f = e^(−rΔt)[p fu + (1 − p) fd].', cfa:'CFA Derivatives：binomial model' },
-  { id:'F30', t:'CRR：用波動度算 u、d', en:'u and d from volatility',
-    q:'已知年波動度 σ 和每一步時間 Δt，u、d、p 是多少？',
-    tex:'<v s="u">u</v> = e<sup><v s="sg">σ</v>√<v s="t">Δt</v></sup>　<v s="d">d</v> = 1/<v s="u">u</v>　<v s="p">p</v> = (<v s="a">a</v> − <v s="d">d</v>)/(<v s="u">u</v> − <v s="d">d</v>)',
-    syms:{ u:['上漲倍數','up factor','每一步上漲的倍數'], d:['下跌倍數','down factor','等於 1/u'], sg:['波動度','volatility','年化標準差'], t:['一步的時間','time step','T ÷ 步數'], p:['風險中立機率','risk-neutral probability','上漲的機率'], a:['成長因子','growth factor','股票 e<sup>rΔt</sup>、指數 e<sup>(r−q)Δt</sup>、外幣 e<sup>(r−rf)Δt</sup>、期貨 1'] },
-    why:'讓二元樹每一步報酬的變異數等於 σ²Δt，就得到 u = e<sup>σ√Δt</sup>。真實世界和風險中立世界的波動度相同，只有期望報酬不同。',
-    steps:['Δt = T ÷ 步數','u = e<sup>σ√Δt</sup>、d = 1/u','看標的決定 a','p = (a − d)/(u − d)'],
-    vars:[{k:'sg',s:'σ（%）',v:30,min:1,max:100,step:1},{k:'t',s:'Δt（年）',v:0.25,min:0.01,max:2,step:0.01},{k:'r',s:'r（%）',v:5,min:0,max:20,step:0.5},{k:'q',s:'q 或 r<sub>f</sub>（%）',v:0,min:0,max:20,step:0.5}],
-    calc:v=>{const u=Math.exp(v.sg/100*Math.sqrt(v.t)),d=1/u,a1=Math.exp(v.r/100*v.t),a2=Math.exp((v.r-v.q)/100*v.t),P=a=>fx((a-d)/(u-d),4);return `u = e<sup>${v.sg/100}×√${v.t}</sup> = <b>${fx(u,4)}</b>，d = <b>${fx(d,4)}</b><br>無股利股票 p = ${P(a1)}<br>指數（q）或外幣（r<sub>f</sub>）p = ${P(a2)}<br>期貨 p = (1 − d)/(u − d) = ${P(1)}`;},
-    oops:['σ 忘了乘 √Δt','d 寫成 1 − u（應該是 1/u）','期貨的 a 寫成 e<sup>rΔt</sup>（應該是 1）'], exam:'To match volatility, u = e^(σ√Δt) and d = 1/u; for a futures option, p = (1 − d)/(u − d).', cfa:'CFA Derivatives：binomial model' },
   { id:'F31', t:'二期二元樹（歐式與美式）', en:'Two-step binomial tree',
     q:'兩步的樹，歐式 call、歐式 put 和美式 put 各值多少？',
     tex:'歐式：<v s="f">f</v> = e<sup>−2<v s="r">r</v>Δt</sup>[<v s="p">p</v>²f<sub>uu</sub> + 2<v s="p">p</v>(1 − <v s="p">p</v>)f<sub>ud</sub> + (1 − <v s="p">p</v>)²f<sub>dd</sub>]　美式：每個節點取 max(立刻履約, 繼續持有)',
@@ -9655,7 +9626,7 @@ DATA.deriv.mcq.push(
   {u:'ch12', q:'A strangle uses a $45 put and a $55 call with a total cost of $3. What is the profit if ST = $60?', o:['$5','$2','$15','−$3'], a:1, e:'Payoff = 60 − 55 = 5（put 不履約）→ 利潤 5 − 3 = 2。'},
   {u:'ch12', q:'Which position has unlimited potential loss?', o:['Long straddle','Short straddle','Long butterfly','Bull call spread'], a:1, e:'賣出跨式：股價大漲時 short call 虧損無限。另外三個損失都有限。'},
   {u:'ch12', q:'A bear spread using puts involves:', o:['Buying a put with a low strike and selling a put with a high strike','Buying a put with a high strike and selling a put with a low strike','Buying two puts','Selling a put and buying a call'], a:1, e:'買高 K put（貴）、賣低 K put → 期初付錢，看跌，最大收益 K2 − K1。'},
-  {u:'ch12', q:'A spread in which the options have both different strike prices and different maturities is called a:', o:['Vertical spread','Calendar spread','Diagonal spread','Box spread'], a:2, e:'垂直（bull/bear）：不同 K、同到期；水平（calendar）：同 K、不同到期；對角：兩個都不同。'},
+  {u:'ch12', q:'Using strikes K1 = $40 and K2 = $45 with T = 6 months and r = 5%, how much more does a bull call spread cost initially than a bull put spread with the same strikes?', o:['$5.00','$4.88','$0','$2.50'], a:1, e:'由平價相減：bull call spread 比 bull put spread 多花 (K2 − K1)e^(−rT) = 5e^(−0.025) = 4.88。'},
   // ---- Ch13 ----
   {u:'ch13', q:'S0 = $40, u = 1.2, d = 0.8, r = 6%, Δt = 0.5 year. What is the risk-neutral probability of an up move?', o:['0.50','0.58','0.62','0.55'], a:1, e:'p = (e^(0.03) − 0.8)/(1.2 − 0.8) = (1.0305 − 0.8)/0.4 = 0.576。'},
   {u:'ch13', q:'Using the tree above (S0 = $40, u = 1.2, d = 0.8, r = 6%, Δt = 0.5), what is the value of a European call with K = $42?', o:['$3.00','$3.35','$3.46','$2.65'], a:1, e:'fu = 48 − 42 = 6、fd = 0；f = e^(−0.03) × 0.576 × 6 = 3.35。'},
@@ -9668,14 +9639,14 @@ DATA.deriv.mcq.push(
   {u:'ch13', q:'How should an American option be valued at each node of a binomial tree?', o:['Use only the payoff from immediate exercise','Use only the discounted expected value','Take the greater of the immediate exercise payoff and the discounted expected value','Take the average of the two'], a:2, e:'每個節點比較「立刻履約」和「繼續持有」，取大的。'},
   {u:'ch13', q:'S0 = $50, u = 1.2, d = 0.8, K = $54, r = 5%, Δt = 1 year, two steps. At the down node (S = $40), the continuation value of the put is $11.37. The American put value at that node is:', o:['$11.37','$14.00','$12.69','$4.00'], a:1, e:'立刻履約 54 − 40 = 14 > 繼續持有 11.37 → 提早履約，節點價值 14。'},
   {u:'ch13', q:'Compared with an otherwise identical European put, an American put is worth:', o:['Less','The same or more','Always exactly the same','The same as a European call'], a:1, e:'美式多了提早履約的權利，所以 P ≥ p；下跌節點提早履約時 P > p。'},
-  {u:'ch13', q:'With volatility σ = 30% and Δt = 0.25 year, the Cox–Ross–Rubinstein parameters are:', o:['u = 1.30, d = 0.70','u = 1.1618, d = 0.8607','u = 1.075, d = 0.925','u = 1.35, d = 0.74'], a:1, e:'u = e^(0.3×√0.25) = e^(0.15) = 1.1618；d = 1/u = 0.8607。'},
-  {u:'ch13', q:'When moving from the real world to the risk-neutral world:', o:['Volatility changes but expected return stays the same','Expected return changes but volatility stays the same','Both change','Neither changes'], a:1, e:'換測度時期望報酬改變（變成 r），波動度不變，所以 u、d 公式一樣。'},
-  {u:'ch13', q:'For a binomial tree on a stock index paying a dividend yield q, the probability of an up move is:', o:['(e^(rΔt) − d)/(u − d)','(e^((r − q)Δt) − d)/(u − d)','(1 − d)/(u − d)','(e^((q − r)Δt) − d)/(u − d)'], a:1, e:'指數有股利率 q：a = e^((r − q)Δt)。外幣用 r_f 取代 q。'},
-  {u:'ch13', q:'For an option on a futures contract, the risk-neutral probability of an up move is:', o:['(e^(rΔt) − d)/(u − d)','(1 − d)/(u − d)','(e^(−rΔt) − d)/(u − d)','0.5 always'], a:1, e:'期貨不用本錢進場，風險中立期望報酬為 0 → a = 1，p = (1 − d)/(u − d)。'},
-  {u:'ch13', q:'A futures price is 100, u = 1.1 and d = 0.9. What is the risk-neutral probability of an up move?', o:['0.45','0.50','0.55','0.60'], a:1, e:'p = (1 − 0.9)/(1.1 − 0.9) = 0.5。'},
-  {u:'ch13', q:'r = 5%, dividend yield q = 3%, Δt = 0.5, u = 1.1, d = 0.9. The risk-neutral probability for an index option tree is about:', o:['0.50','0.55','0.63','0.45'], a:1, e:'a = e^((0.05 − 0.03)×0.5) = 1.01005 → p = (1.01005 − 0.9)/0.2 = 0.55。'},
   {u:'ch13', q:'The delta of a put option in a binomial tree is:', o:['Always between 0 and 1','Negative','Always equal to 1','Equal to the call delta'], a:1, e:'股價上漲時 put 變便宜，fu < fd → Δ < 0。'},
-  {u:'ch13', q:'As the number of time steps in a binomial tree increases, the option price:', o:['Diverges','Converges to the Black–Scholes–Merton price','Becomes zero','Equals the intrinsic value'], a:1, e:'步數越多、Δt 越小，二元樹答案越接近 BSM。'},
+  {u:'ch13', q:'S0 = $30. In 6 months the price will be $33 or $27; r = 8%. Using S0e^(rT) = pS0u + (1 − p)S0d, what is the risk-neutral probability p?', o:['0.50','0.70','0.62','0.55'], a:1, e:'30e^(0.04) = 31.22 = 33p + 27(1 − p) → p = (31.22 − 27)/6 = 0.704。和 (e^(rT) − d)/(u − d) 的答案一樣。'},
+  {u:'ch13', q:'S0 = $40, u = 1.1, d = 0.9, K = $42, r = 8%, Δt = 3 months, two steps (European call). What is the option value at the up node (S = $44)?', o:['$3.77','$6.40','$2.22','$4.40'], a:0, e:'p = (e^(0.02) − 0.9)/0.2 = 0.601；只有 Suu = 48.4 有收益 6.4 → 上漲節點 e^(−0.02) × 0.601 × 6.4 = 3.77。'},
+  {u:'ch13', q:'Continuing the tree above, what is the call worth today?', o:['$3.77','$2.22','$1.28','$2.52'], a:1, e:'f = e^(−0.02) × 0.601 × 3.77 = 2.22（下跌節點的值是 0）。'},
+  {u:'ch13', q:'In the same two-step tree (S0 = $40, u = 1.1, d = 0.9, K = $42), what is delta at the up node (S = $44)?', o:['0.4713','0.7273','1.0000','0.2500'], a:1, e:'Δ = (6.4 − 0)/(48.4 − 39.6) = 0.7273。今天的 Δ = (3.77 − 0)/(44 − 36) = 0.47，每個節點都不同。'},
+  {u:'ch13', q:'S0 = $100, u = 1.2, d = 0.8, K = $105, r = 5%, Δt = 1 year, two steps. At the down node (S = $80) the continuation value of a put is $19.88. What is the American put worth today? (Up-node value = $3.18, p = 0.6282)', o:['$8.93','$10.74','$5.00','$12.37'], a:1, e:'下跌節點：立刻履約 105 − 80 = 25 > 19.88 → 取 25。今天 = e^(−0.05)(0.6282 × 3.18 + 0.3718 × 25) = 10.74 > 立刻履約 5。歐式只有 8.93。'},
+  {u:'ch13', q:'Why can a call option be priced by no-arbitrage in a binomial model?', o:['Because the call has no risk','Because the call is a redundant asset that can be replicated with the stock and borrowing or lending','Because the real-world probability is known','Because the stock always earns the risk-free rate in the real world'], a:1, e:'Call 是 redundant asset，可以用股票（Δ 股）和無風險借貸複製；組合無風險就只能賺 r，否則有套利。'},
+  {u:'ch13', q:'Which step belongs to the no-arbitrage argument rather than risk-neutral valuation?', o:['Compute p = (e^(rT) − d)/(u − d)','Discount the expected payoff using p','Choose Δ so that SuΔ − fu = SdΔ − fd, then discount the portfolio value at r','Set S0e^(rT) = E(ST)'], a:2, e:'無套利：算 Δ → 無風險組合 → 用 r 折現 → 解出 f。另外三個都是風險中立評價的步驟。'},
   {u:'ch13', q:'Why does delta need to be adjusted over the life of an option?', o:['Because the strike price changes','Because delta changes from node to node as the stock price and time change','Because the risk-free rate is zero','It never needs adjustment'], a:1, e:'每個節點的 Δ 都不同，要持續調整避險部位（動態避險）。'}
 );
 
@@ -9688,9 +9659,9 @@ DATA.deriv.match = DATA.deriv.match.concat([
   ['box spread','(K2 − K1)e^(−rT)'], ['butterfly','買 K1、K3，賣 2 個 K2'], ['calendar spread','同 K、不同到期日'], ['straddle','同 K 的 call＋put'],
   ['strip','1 call＋2 puts'], ['strap','2 calls＋1 put'], ['strangle','K1 put＋K2 call']
 ].map(p => (p.u = 'ch12', p)), [
-  ['p (stock)','(e^(rΔt) − d)/(u − d)'], ['p (futures)','(1 − d)/(u − d)'], ['a (index)','e^((r − q)Δt)'], ['a (currency)','e^((r − rf)Δt)'],
-  ['u (CRR)','e^(σ√Δt)'], ['d (CRR)','1/u'], ['delta','(fu − fd)/(S0u − S0d)'], ['riskless portfolio','買 Δ 股＋賣 1 個 call'],
-  ['American node value','max(立刻履約, 繼續持有)'], ['many steps','趨近 BSM']
+  ['p (stock)','(e^(rΔt) − d)/(u − d)'], ['p from expectation','S0e^(rΔt) = pS0u + (1 − p)S0d'], ['node value','e^(−rΔt)[p fu + (1 − p) fd]'], ['portfolio value today','到期組合價值 × e^(−rT)'],
+  ['redundant asset','可用股票＋借貸複製'], ['Δ 是…','選擇權價格對股價的斜率'], ['delta','(fu − fd)/(S0u − S0d)'], ['riskless portfolio','買 Δ 股＋賣 1 個 call'],
+  ['American node value','max(立刻履約, 繼續持有)']
 ].map(p => (p.u = 'ch13', p)));
 
 DATA.deriv.sort = DATA.deriv.sort.concat([
@@ -9700,32 +9671,32 @@ DATA.deriv.sort = DATA.deriv.sort.concat([
     items:[['履約價 K',0], ['波動度 σ',0], ['預期股利',0], ['股價 S0',1], ['無風險利率 r',1]] },
   { t:'你對股價的看法，該用哪個策略？', b:['看漲','看跌','覺得不太會動','覺得會大動、方向不確定'], u:'ch12',
     items:[['Bull spread',0], ['Strap',0], ['Bear spread',1], ['Strip',1], ['Butterfly',2], ['Calendar spread',2], ['Straddle',3], ['Strangle',3]] },
-  { t:'這個標的的二元樹，成長因子 a 是？', b:['e^(rΔt)','e^((r − q)Δt) 或 e^((r − rf)Δt)','1'], u:'ch13',
-    items:[['無股利股票',0], ['股價指數',1], ['外幣',1], ['期貨',2]] }
+  { t:'這個步驟屬於哪一種論證？', b:['無套利（無風險組合）','風險中立評價'], u:'ch13',
+    items:[['算 Δ = (fu − fd)/(S0u − S0d)',0], ['到期組合價值用 r 折現',0], ['S0Δ − f = 組合現值，解出 f',0], ['算 p = (e^(rT) − d)/(u − d)',1], ['用 S0e^(rT) = E(ST) 解 p',1], ['f = e^(−rT)E(fT)',1]] }
 ]);
 
 // 期末大抄（Ch10–13）
-DATA.deriv.cheat = `<div class="cheat"><p class="sm-p">A4 正反面手抄：只放公式、觀念、做法，<b>不可抄考古題和習題</b>。Ch11–13 依課本整理，講義出來後再對照增減。</p>
+DATA.deriv.cheat = `<div class="cheat"><p class="sm-p">A4 正反面手抄：只放公式、觀念、做法，<b>不可抄考古題和習題</b>。依講義整理，Ch13 到 Delta 為止。</p>
 <div class="cmust"><h3>Ch10 選擇權市場</h3>
 <div class="cblk"><h4>四種部位</h4><ul><li>Long call：max(S<sub>T</sub> − K, 0) − c；兩平 K + c；最大損失 c</li><li>Short call：−max(S<sub>T</sub> − K, 0) + c；最大利潤 c、損失無限</li><li>Long put：max(K − S<sub>T</sub>, 0) − p；兩平 K − p；最大利潤 K − p</li><li>Short put：−max(K − S<sub>T</sub>, 0) + p；最大損失 K − p</li><li><b>要不要履約看 payoff，不是 profit</b></li></ul></div>
 <div class="cblk"><h4>價內價外與價值</h4><ul><li>Call 價內 S &gt; K；put 價內 S &lt; K</li><li>內含價值：call max(S − K, 0)、put max(K − S, 0)；時間價值 = 價格 − 內含價值</li></ul></div>
-<div class="cblk"><h4>合約規格</h4><ul><li>美國股票 100 股；台灣股票選擇權 2,000 股；指數 $100 × 指數（TXO NT$50 × 指數）</li><li>循環：Jan 1/4/7/10、Feb 2/5/8/11、Mar 3/6/9/12；可交易＝當月＋下個月＋循環中下兩個月</li><li>n-for-m 分割：K × m/n、股數 × n/m；股票股利同分割；現金股利不調整</li><li>部位限制：long call 和 short put 同方向</li><li>買方 9 個月內全額付清；賣方繳保證金；OCC 保證履約</li></ul></div>
+<div class="cblk"><h4>合約規格</h4><ul><li>美國股票 100 股；台灣股票選擇權 2,000 股；指數 $100 × 指數（TXO NT$50 × 指數）</li><li>循環：Jan 1/4/7/10、Feb 2/5/8/11、Mar 3/6/9/12；可交易＝當月＋下個月＋循環中下兩個月</li><li>n-for-m 分割：K × m/n、股數 × n/m；股票股利同分割；現金股利不調整</li><li>台灣股票選擇權：2 近月＋1 季月，第 3 個星期三到期；TXO：3 近月＋2 季月＋週選（週三 W1/W2/W4/W5、沒有 W3；週五 F1～F5）</li><li>履約價間距：$5～25 → 2.5；$25～200 → 5；&gt;200 → 10；掛 2～3 個接近市價</li><li>權證（投資人只能買；公司發行會稀釋、券商發行不會）、員工認股權（稀釋）、可轉債＝債券＋call（callable 逼轉換）</li></ul></div>
 </div>
 <div class="cmust"><h3>Ch11 股票選擇權的性質</h3>
 <div class="cblk"><h4>六個因素（增加時）</h4><ul><li>S0：c ↑ p ↓　K：c ↓ p ↑　σ：c ↑ p ↑　r：c ↑ p ↓　D：c ↓ p ↑</li><li>T：美式 ↑；歐式通常 ↑（中間有大股利時 call 可能 ↓）</li></ul></div>
-<div class="cblk"><h4>上下限</h4><ul><li>上限：c, C ≤ S0；p ≤ Ke<sup>−rT</sup>；P ≤ K</li><li>★ c ≥ max(S0 − D − Ke<sup>−rT</sup>, 0)</li><li>★ p ≥ max(D + Ke<sup>−rT</sup> − S0, 0)</li><li>跌破下限：買便宜的選擇權，搭配股票和借貸鎖利潤</li></ul></div>
+<div class="cblk"><h4>上下限</h4><ul><li>上限：c, C ≤ S0；p ≤ Ke<sup>−rT</sup>；P ≤ K</li><li>★ c ≥ max(S0 − D − Ke<sup>−rT</sup>, 0)</li><li>★ p ≥ max(D + Ke<sup>−rT</sup> − S0, 0)</li><li>跌破下限：買低賣高（call：買 call、賣股、存錢；put：借錢買 put 和股票），列 t = 0／t = T 表格</li></ul></div>
 <div class="cblk"><h4>平價</h4><ul><li>★ c + D + Ke<sup>−rT</sup> = p + S0（只限歐式）</li><li>兩邊到期都 = max(S<sub>T</sub>, K)；不相等 → 買便宜那邊、賣貴那邊</li><li>美式：S0 − D − K ≤ C − P ≤ S0 − Ke<sup>−rT</sup></li></ul></div>
 <div class="cblk"><h4>提早履約</h4><ul><li>無股利美式 call：不要提早履約 → C = c</li><li>有股利：只可能在除息日前一刻</li><li>美式 put：深價內可能提早 → P ≥ p</li></ul></div>
 </div>
 <div class="cmust"><h3>Ch12 交易策略</h3>
-<div class="cblk"><h4>選擇權＋股票</h4><ul><li>保本型商品＝零息債券＋call</li><li>Covered call（股票＋賣 C）≈ 賣 put；protective put（股票＋買 P）≈ 買 call</li></ul></div>
-<div class="cblk"><h4>價差（K1 &lt; K2 &lt; K3）</h4><ul><li>Bull：買 K1 C、賣 K2 C（期初付）；或買 K1 P、賣 K2 P（期初收）；收益 0 ~ K2 − K1</li><li>Bear：買 K2 P、賣 K1 P（期初付）；或買 K2 C、賣 K1 C（期初收）</li><li>★ Box＝bull call＋bear put，價值 (K2 − K1)e<sup>−rT</sup></li><li>Butterfly：買 K1、K3，賣 2 個 K2；股價在 K2 附近賺最多（K2 − K1）</li><li>Calendar：同 K、賣短買長；diagonal：K 和 T 都不同</li></ul></div>
-<div class="cblk"><h4>組合</h4><ul><li>Straddle：同 K 買 C＋P；兩平 K ± 總權利金</li><li>Strip 1C＋2P（偏跌）；strap 2C＋1P（偏漲）</li><li>Strangle：K1 P＋K2 C，較便宜、要動更大</li><li>做法：拆成每個選擇權的 payoff 疊起來，轉折點在各 K；利潤再扣淨成本</li></ul></div>
+<div class="cblk"><h4>選擇權＋股票</h4><ul><li>保本型商品＝零息債券＋call（犧牲利息換 call）；發行者獲利縮水：股利 ↓、σ ↑、r ↓；反制：K 提高、改 bull spread、knock-out、平均價、拉長到期日</li><li>Covered call（股票＋賣 C）≈ 賣 put；protective put（股票＋買 P）≈ 買 call</li></ul></div>
+<div class="cblk"><h4>價差（K1 &lt; K2 &lt; K3）</h4><ul><li>Bull：買 K1 C、賣 K2 C（期初付）；或買 K1 P、賣 K2 P（期初收）；收益 0 ~ K2 − K1</li><li>Bull call 比 bull put 多花 (K2 − K1)e<sup>−rT</sup></li><li>Bear：買 K2 P、賣 K1 P（期初付）；或買 K2 C、賣 K1 C（期初收）</li><li>★ Box＝bull call＋bear put，價值 (K2 − K1)e<sup>−rT</sup></li><li>Butterfly：買 K1、K3，賣 2 個 K2；股價在 K2 附近賺最多（K2 − K1）；call 版和 put 版成本相同</li><li>Calendar：同 K、賣短買長；neutral K ≈ S0、bullish K &gt; S0、bearish K &lt; S0</li></ul></div>
+<div class="cblk"><h4>組合</h4><ul><li>Straddle（bottom）：同 K 買 C＋P；兩平 K ± 總權利金；賣出叫 top straddle</li><li>Strip 1C＋2P（偏跌）；strap 2C＋1P（偏漲）</li><li>Strangle（bottom vertical combination）：K1 P＋K2 C，較便宜、要動更大</li><li>做法：拆成每個選擇權的 payoff 疊起來，轉折點在各 K；利潤再扣淨成本</li></ul></div>
 </div>
 <div class="cmust"><h3>Ch13 二元樹</h3>
-<div class="cblk"><h4>一期</h4><ul><li>★ Δ = (f<sub>u</sub> − f<sub>d</sub>)/(S0u − S0d)；買 Δ 股＋賣 1 個 call ＝ 無風險</li><li>★ p = (e<sup>rΔt</sup> − d)/(u − d)</li><li>★ f = e<sup>−rΔt</sup>[p f<sub>u</sub> + (1 − p) f<sub>d</sub>]</li><li>真實機率、期望報酬不影響價格</li></ul></div>
+<div class="cblk"><h4>一期</h4><ul><li>★ Δ = (f<sub>u</sub> − f<sub>d</sub>)/(S0u − S0d)；買 Δ 股＋賣 1 個 call ＝ 無風險</li><li>★ p = (e<sup>rΔt</sup> − d)/(u − d)</li><li>★ f = e<sup>−rΔt</sup>[p f<sub>u</sub> + (1 − p) f<sub>d</sub>]</li><li>或用 S0e<sup>rΔt</sup> = pS0u + (1 − p)S0d 解 p</li><li>真實機率、期望報酬不影響價格</li></ul></div>
 <div class="cblk"><h4>多期與美式</h4><ul><li>二期歐式：f = e<sup>−2rΔt</sup>[p²f<sub>uu</sub> + 2p(1 − p)f<sub>ud</sub> + (1 − p)²f<sub>dd</sub>]</li><li>從最後一排往回推；美式每個節點取 max(立刻履約, 繼續持有)，今天也要比</li><li>Put 的 Δ &lt; 0；Δ 每個節點不同</li></ul></div>
-<div class="cblk"><h4>u、d 和其他標的</h4><ul><li>★ u = e<sup>σ√Δt</sup>、d = 1/u（真實和風險中立世界的 σ 一樣）</li><li>p = (a − d)/(u − d)：股票 a = e<sup>rΔt</sup>；指數 e<sup>(r − q)Δt</sup>；外幣 e<sup>(r − r<sub>f</sub>)Δt</sup>；期貨 a = 1</li><li>步數越多 → 趨近 BSM</li></ul></div>
+<div class="cblk"><h4>兩種論證</h4><ul><li>No-arbitrage：Δ → 到期組合價值 → × e<sup>−rT</sup> → S0Δ − f = 現值 → f</li><li>Risk-neutral：p → f = e<sup>−rT</sup>E(f<sub>T</sub>)</li></ul></div>
 </div></div>`;
 
 TERM.balance(DATA.deriv.mcq.filter(q => ['ch11', 'ch12', 'ch13'].includes(q.u)));
