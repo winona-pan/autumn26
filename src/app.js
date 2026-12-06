@@ -386,7 +386,7 @@ window.addEventListener('pagehide', savePos);
 const PANES = {
   basic: [['learn', '基礎卡片'], ['formula', '公式教室'], ['play', '遊戲＆打怪'], ['notes', '我的筆記']],
   // 期末範圍的分頁；期中範圍用頂端的「期中｜期末」切換（panesFor）。沒有資料的公式、大抄分頁不顯示
-  deriv: [['learn', '知識點'], ['formula', '公式教室'], ['cheat', '期末大抄'], ['play', '遊戲＆打怪'], ['notes', '我的筆記']],
+  deriv: [['learn', '知識點'], ['formula', '公式教室'], ['prob', '習題詳解'], ['cheat', '期末大抄'], ['play', '遊戲＆打怪'], ['notes', '我的筆記']],
   invest: [['learn', '知識點'], ['formula', '公式教室'], ['play', '遊戲＆打怪'], ['notes', '我的筆記']],
   law: [['learn', '知識點'], ['play', '遊戲＆打怪'], ['notes', '我的筆記']],
   mgmt: [['learn', '知識點'], ['formula', '公式教室'], ['play', '遊戲＆打怪'], ['notes', '我的筆記']],
