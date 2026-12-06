@@ -20,7 +20,7 @@ TERM.nav = () => (TERM.sems.find(s => s.id === TERM.cur) || { subj: [] }).subj;
   const KEEP = ['formulas', 'cheat', 'sums'];
   const QUIZ = ['mcq', 'mcqEn', 'problems', 'gens', 'flash', 'essays', 'cases', 'match', 'extraPairs', 'sort'];
   const FINAL = {
-    deriv: '課本：Hull《Options, Futures & Other Derivatives》11版。期末考 2026/12/21，範圍 Ch10 選擇權市場、Ch11 股票選擇權的性質、Ch12 選擇權交易策略、Ch13 二元樹。可帶 A4 手抄小抄（不可抄考古題和習題）＋計算機，英文作答。期中範圍按上面的「期中」切換。',
+    deriv: '課本：Hull《Options, Futures & Other Derivatives》11版。期末考 2026/12/21，範圍 Ch10 選擇權市場、Ch11 股票選擇權的性質、Ch12 選擇權交易策略、Ch13 二元樹（講義教到 Delta）。可帶 A4 手抄小抄（不可抄考古題和習題）＋計算機，英文作答。期中範圍按上面的「期中」切換。',
     invest: '期末考 2026/12/22。期中後的範圍：產業分析（產業生命週期、景氣循環與產業、波特五力）、財務報表分析（三大報表、ROE／ROA、杜邦分析、週轉率、償債能力、成長潛力），以及期中考上課講解的個人借貸與槓桿工具。期中範圍按上面的「期中」切換。',
     law: '期末考 2026/12/23。期中後進入勞動法：招募、就業與歧視（就服法§5、性平法、中高齡就促法、二階段審查、直接／間接歧視、舉證責任、招募流程五關）。選擇題重點仍是「條號＋關鍵字」和把案例套進要件。期中的民法範圍和條文速記表按上面的「期中」切換。',
     mgmt: 'Robbins & Coulter《Management》15 版。期末考 12/23（第 16 週），範圍：Ch12 人力資源管理、Ch17 領導、Ch18 控制（含 18a 規劃與控制技術、18b 作業管理）。題型預計和期中一樣是選擇題 → 到「遊戲＆打怪」選單元練。期中範圍按上面的「期中」切換。',
