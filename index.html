@@ -9700,15 +9700,19 @@ DATA.deriv.cheat = `<div class="cheat"><p class="sm-p">A4 正反面手抄：只�
 </div></div>`;
 
 TERM.balance(DATA.deriv.mcq.filter(q => ['ch11', 'ch12', 'ch13'].includes(q.u)));
-// ===== 衍金 期末：老師勾選的習題（11 版）Ch10、Ch11 詳解。題目用自己的話改寫，數字和原題相同 =====
+// ===== 衍金 期末：老師勾選的習題（11 版）Ch10–12 詳解。題目用自己的話改寫，數字和原題相同 =====
 (() => {
   const X = (id, u, src, q, qEn, steps, ans, ansEn) => ({ id, u, src, lvl: '課本', q, qEn, steps, ans, ansEn });
   // 到期利潤圖：pts 是 [股價, 利潤] 的折線，marks 是要標的點
-  const fig = (pts, marks, yl) => {
-    const W = 300, H = 150, x0 = 30, y0 = 75, sx = 2.6, sy = 4;
-    const P = ([s, v]) => `${(x0 + s * sx).toFixed(1)},${(y0 - v * sy).toFixed(1)}`;
-    return `<svg viewBox="0 0 ${W} ${H}" width="300" style="max-width:100%;display:block;margin:6px 0" aria-hidden="true"><line x1="${x0}" y1="${y0}" x2="${W - 6}" y2="${y0}" stroke="currentColor" stroke-width="1"/><line x1="${x0}" y1="8" x2="${x0}" y2="${H - 8}" stroke="currentColor" stroke-width="1"/><text x="${W - 8}" y="${y0 + 14}" font-size="11" text-anchor="end" fill="currentColor">S_T</text><text x="${x0 + 4}" y="16" font-size="11" fill="currentColor">${yl}</text><polyline points="${pts.map(P).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3"/>${marks.map(([s, v, t]) => `<circle cx="${(x0 + s * sx).toFixed(1)}" cy="${(y0 - v * sy).toFixed(1)}" r="3.5" fill="var(--acc)"/><text x="${(x0 + s * sx + 4).toFixed(1)}" y="${(y0 - v * sy + (v ? -6 : 14)).toFixed(1)}" font-size="11" fill="currentColor">${t}</text>`).join('')}</svg>`;
+  // o：xmin（橫軸起點）、sx／sy（每單位幾 px）
+  const fig = (pts, marks, yl, o = {}) => {
+    const W = 300, H = 150, x0 = 30, y0 = 75, sx = o.sx || 2.6, sy = o.sy || 4, xm = o.xmin || 0;
+    const X_ = s => (x0 + (s - xm) * sx).toFixed(1), Y_ = v => (y0 - v * sy).toFixed(1);
+    return `<svg viewBox="0 0 ${W} ${H}" width="300" style="max-width:100%;display:block;margin:6px 0" aria-hidden="true"><line x1="${x0}" y1="${y0}" x2="${W - 6}" y2="${y0}" stroke="currentColor" stroke-width="1"/><line x1="${x0}" y1="8" x2="${x0}" y2="${H - 8}" stroke="currentColor" stroke-width="1"/><text x="${W - 8}" y="${y0 + 14}" font-size="11" text-anchor="end" fill="currentColor">S_T</text><text x="${x0 + 4}" y="16" font-size="11" fill="currentColor">${yl}</text><polyline points="${pts.map(([s, v]) => X_(s) + ',' + Y_(v)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3"/>${marks.map(([s, v, t]) => `<circle cx="${X_(s)}" cy="${Y_(v)}" r="3.5" fill="var(--acc)"/><text x="${(+X_(s) + 4).toFixed(1)}" y="${(+Y_(v) + (v ? -6 : 14)).toFixed(1)}" font-size="11" fill="currentColor">${t}</text>`).join('')}</svg>`;
   };
+  // 損益表
+  const tbl = (head, rows) => { const c = 'style="border:1px solid var(--hair);padding:3px 8px;text-align:center"'; return `<table><tr>${head.map(h => `<th ${c}>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td ${c}>${x}</td>`).join('')}</tr>`).join('')}</table>`; };
+  const ST_ = 'S<sub>T</sub>';
   DATA.deriv.problems.push(
     // ---------------- Ch10 ----------------
     X('h10_2', 'ch10', '10.2', '投資人<b>賣出</b>一個歐式買權，收到權利金 $4。股價 $47、履約價 $50。什麼情況下投資人會賺錢？什麼情況下選擇權會被履約？畫出到期時投資人利潤和股價的關係圖。',
@@ -9803,7 +9807,48 @@ TERM.balance(DATA.deriv.mcq.filter(q => ['ch11', 'ch12', 'ch13'].includes(q.u)))
        '<b>代 C = 4</b>：1 ≤ 4 − P ≤ 1.59',
        '<b>解 P（小心不等號方向）</b>：<br>4 − P ≥ 1 → P ≤ 3<br>4 − P ≤ 1.59 → P ≥ 2.41<br>所以 <b>2.41 ≤ P ≤ 3.00</b>。'],
       '由 S0 − K ≤ C − P ≤ S0 − Ke<sup>−rT</sup>：1 ≤ 4 − P ≤ 1.59 → <b>$2.41 ≤ P ≤ $3.00</b>。',
-      'From S0 − K ≤ C − P ≤ S0 − Ke^(−rT): 31 − 30 ≤ 4 − P ≤ 31 − 30e^(−0.08×0.25), i.e. 1 ≤ 4 − P ≤ 1.59. Therefore 2.41 ≤ P ≤ 3.00.')
+      'From S0 − K ≤ C − P ≤ S0 − Ke^(−rT): 31 − 30 ≤ 4 − P ≤ 31 − 30e^(−0.08×0.25), i.e. 1 ≤ 4 − P ≤ 1.59. Therefore 2.41 ≤ P ≤ 3.00.'),
+    // ---------------- Ch12 ----------------
+    X('h12_1', 'ch12', '12.1', '同一支股票有三個 3 個月後到期的買權，履約價 $15、$17.5、$20，價格分別是 $4、$2、$0.5。怎麼用它們組出<b>蝶式價差（butterfly spread）</b>？做一張表，列出不同股價下的利潤。',
+      'Call options on a stock are available with strike prices of $15, $17.5, and $20, and expiration dates in 3 months. Their prices are $4, $2, and $0.5, respectively. Explain how the options can be used to create a butterfly spread. Construct a table showing how profit varies with stock price for the butterfly spread.',
+      ['<b>蝶式的口訣：買兩頭、賣中間兩個</b>。<br>買 1 個 K = 15 的 call、買 1 個 K = 20 的 call、<b>賣 2 個</b> K = 17.5 的 call（中間的履約價剛好在兩頭正中間）。',
+       '<b>期初成本</b>：付 4 + 0.5 = 4.5，收 2 × 2 = 4 → 淨付 <b>$0.5</b>。',
+       '<b>到期報酬分四段算</b>（每段把三種 call 的 payoff 加起來）：' + tbl(['股價區間', 'K=15 多', '2×K=17.5 空', 'K=20 多', '總報酬', '利潤（−0.5）'], [[ST_ + ' ≤ 15', '0', '0', '0', '0', '−0.5'], ['15 &lt; ' + ST_ + ' ≤ 17.5', ST_ + '−15', '0', '0', ST_ + '−15', ST_ + '−15.5'], ['17.5 &lt; ' + ST_ + ' ≤ 20', ST_ + '−15', '−2(' + ST_ + '−17.5)', '0', '20−' + ST_, '19.5−' + ST_], [ST_ + ' &gt; 20', ST_ + '−15', '−2(' + ST_ + '−17.5)', ST_ + '−20', '0', '−0.5']]),
+       '<b>讀表</b>：股價停在 17.5 時賺最多 = 17.5 − 15.5 = <b>$2</b>；兩邊損益兩平點是 <b>15.5 和 19.5</b>；股價跑太遠（&lt;15 或 &gt;20）最多虧 <b>$0.5</b>。',
+       '<b>圖長得像帳篷</b>：押股價「不太動」的策略。' + fig([[10, -0.5], [15, -0.5], [17.5, 2], [20, -0.5], [25, -0.5]], [[17.5, 2, '(17.5, 2)'], [15.5, 0, '15.5'], [19.5, 0, '19.5']], '利潤', { xmin: 10, sx: 16, sy: 18 })],
+      '買 1 個 K=15、買 1 個 K=20、賣 2 個 K=17.5 的 call，成本 $0.5。利潤：' + ST_ + '≤15 → −0.5；15～17.5 → ' + ST_ + '−15.5；17.5～20 → 19.5−' + ST_ + '；&gt;20 → −0.5。最大利潤 $2（' + ST_ + '=17.5），損益兩平 15.5 和 19.5。',
+      'Buy one call with K = $15, buy one call with K = $20, and sell two calls with K = $17.5. The initial cost is 4 + 0.5 − 2×2 = $0.5. Profit: −0.5 if ST ≤ 15; ST − 15.5 if 15 < ST ≤ 17.5; 19.5 − ST if 17.5 < ST ≤ 20; −0.5 if ST > 20. The maximum profit is $2 at ST = 17.5, and the breakeven prices are 15.5 and 19.5.'),
+    X('h12_5', 'ch12', '12.5', '某股票的賣權，履約價 $30 的賣 $4、履約價 $35 的賣 $7。怎麼用這兩個 put 組出 (a) <b>多頭價差（bull spread）</b>(b) <b>空頭價差（bear spread）</b>？做表列出兩種價差的報酬（payoff）和利潤（profit）。',
+      'Suppose that put options on a stock with strike prices $30 and $35 cost $4 and $7, respectively. How can the options be used to create (a) a bull spread and (b) a bear spread? Construct a table that shows the profit and payoff for both spreads.',
+      ['<b>先記方向（call 和 put 都一樣）</b>：<br>多頭（看漲）= <b>買低 K、賣高 K</b><br>空頭（看跌）= <b>買高 K、賣低 K</b>',
+       '<b>payoff 和 profit 的差別</b>：payoff 是到期拿到的錢（不含期初）；profit = payoff − 期初成本（期初有收錢就加回去）。',
+       '<b>(a) 多頭價差</b>：買 K=30 put（付 4）、賣 K=35 put（收 7）→ 期初<b>淨收 $3</b>。<br>用 put 做多頭是「先收錢」，股價夠高兩個 put 都沒價值，3 塊就落袋。' + tbl(['股價區間', '報酬 payoff', '利潤 profit'], [[ST_ + ' ≥ 35', '0', '3'], ['30 ≤ ' + ST_ + ' &lt; 35', ST_ + ' − 35', ST_ + ' − 32'], [ST_ + ' &lt; 30', '−5', '−2']]),
+       '<b>(b) 空頭價差</b>：買 K=35 put（付 7）、賣 K=30 put（收 4）→ 期初<b>淨付 $3</b>。剛好是 (a) 的反方向，數字全部變號。' + tbl(['股價區間', '報酬 payoff', '利潤 profit'], [[ST_ + ' ≥ 35', '0', '−3'], ['30 ≤ ' + ST_ + ' &lt; 35', '35 − ' + ST_, '32 − ' + ST_], [ST_ + ' &lt; 30', '5', '2']]),
+       '<b>中間那段怎麼算？</b>以 (a)、' + ST_ + ' = 33 為例：K=30 的 put 沒價值（33 &gt; 30）；我們賣出的 K=35 put 被履約，要用 35 買只值 33 的股票，虧 2 → payoff = 33 − 35 = −2，profit = −2 + 3 = 1。',
+       '<b>多頭價差的利潤圖</b>（左低右高，上下都有天花板）：' + fig([[22, -2], [30, -2], [35, 3], [45, 3]], [[30, -2, '(30, −2)'], [35, 3, '(35, 3)'], [32, 0, '32']], '多頭利潤', { xmin: 22, sx: 10, sy: 9 })],
+      '(a) 多頭：買 K=30 put、賣 K=35 put，期初收 $3；利潤：' + ST_ + '≥35 → 3；30～35 → ' + ST_ + '−32；&lt;30 → −2。(b) 空頭：買 K=35 put、賣 K=30 put，期初付 $3；利潤：' + ST_ + '≥35 → −3；30～35 → 32−' + ST_ + '；&lt;30 → 2。',
+      '(a) A bull spread is created by buying the $30 put and selling the $35 put, giving an initial cash inflow of $3. Payoff/profit: ST ≥ 35: 0 / 3; 30 ≤ ST < 35: ST − 35 / ST − 32; ST < 30: −5 / −2. (b) A bear spread is created by buying the $35 put and selling the $30 put, costing $3 initially. Payoff/profit: ST ≥ 35: 0 / −3; 30 ≤ ST < 35: 35 − ST / 32 − ST; ST < 30: 5 / 2.'),
+    X('h12_7', 'ch12', '12.7', '履約價 $60 的買權價格 $6，相同履約價和到期日的賣權價格 $4。做表列出<b>跨式（straddle）</b>的利潤。股價落在什麼範圍時跨式會虧錢？',
+      'A call with a strike price of $60 costs $6. A put with the same strike price and expiration date costs $4. Construct a table that shows the profit from a straddle. For what range of stock prices would the straddle lead to a loss?',
+      ['<b>跨式 = 同一個 K，call 和 put 各買一個</b>。押「股價會大動，但不知道往哪邊」。',
+       '<b>期初成本</b>：6 + 4 = <b>$10</b>。',
+       '<b>到期報酬</b>：股價在 60 以下 put 有價值（60 − ' + ST_ + '），60 以上 call 有價值（' + ST_ + ' − 60）→ 合起來就是 |' + ST_ + ' − 60|。' + tbl(['股價區間', 'call 報酬', 'put 報酬', '利潤'], [[ST_ + ' ≤ 60', '0', '60 − ' + ST_, '50 − ' + ST_], [ST_ + ' &gt; 60', ST_ + ' − 60', '0', ST_ + ' − 70']]),
+       '<b>什麼時候虧？</b>股價要離 60 超過 10 塊才能賺回成本。<br>50 − ' + ST_ + ' &lt; 0 → ' + ST_ + ' &gt; 50；' + ST_ + ' − 70 &lt; 0 → ' + ST_ + ' &lt; 70。<br>所以 <b>50 &lt; ' + ST_ + ' &lt; 70</b> 時虧錢；剛好停在 60 虧最多（−10）。',
+       '<b>圖是 V 字</b>：' + fig([[35, 15], [60, -10], [85, 15]], [[60, -10, '(60, −10)'], [50, 0, '50'], [70, 0, '70']], '利潤', { xmin: 35, sx: 5, sy: 4 })],
+      '跨式 = 買 K=60 的 call 和 put，成本 $10。利潤：' + ST_ + '≤60 → 50−' + ST_ + '；' + ST_ + '&gt;60 → ' + ST_ + '−70。<b>50 &lt; ' + ST_ + ' &lt; 70</b> 時虧錢。',
+      'A straddle is created by buying both the call and the put, at a cost of $10. Profit = 50 − ST if ST ≤ 60, and ST − 70 if ST > 60. The straddle leads to a loss if the final stock price is between $50 and $70.'),
+    X('h12_20', 'ch12', '12.20', '畫出下列投資組合在到期時的利潤和股價關係圖：(a) 1 股股票＋賣 1 個 call (b) 2 股股票＋賣 1 個 call (c) 1 股股票＋賣 2 個 call (d) 1 股股票＋賣 4 個 call。每種情況的 call 履約價都等於目前股價。',
+      'Draw a diagram showing the variation of an investor’s profit and loss with the terminal stock price for a portfolio consisting of: (a) one share and a short position in one call option; (b) two shares and a short position in one call option; (c) one share and a short position in two call options; (d) one share and a short position in four call options. In each case, assume that the call option has an exercise price equal to the current stock price.',
+      ['<b>只要看「斜率」就能畫</b>：每持有 1 股，股價漲 1 塊利潤 +1（斜率 +1）；每賣 1 個 call，股價在 K 以上時每漲 1 塊利潤 −1（斜率 −1），K 以下 call 沒價值、斜率 0。',
+       '<b>所以轉折點在 K（= 現在股價 S<sub>0</sub>）</b>：<br>K 左邊斜率 = 股數；K 右邊斜率 = 股數 − 賣出的 call 數。<br>在 K 這點的利潤 = 收到的權利金（股票剛好沒賺沒賠）。',
+       '<b>斜率整理</b>：' + tbl(['組合', 'K 左邊', 'K 右邊', '在 K 的利潤'], [['(a) 1 股 − 1 call', '+1', '0', 'c'], ['(b) 2 股 − 1 call', '+2', '+1', 'c'], ['(c) 1 股 − 2 call', '+1', '−1', '2c'], ['(d) 1 股 − 4 call', '+1', '−3', '4c']]) + '（c = 一個 call 的價格）',
+       '<b>下面的圖用假設數字</b> S<sub>0</sub> = K = 50、c = 3 來畫，只是為了看形狀；考試畫示意圖、標出 K 和斜率就好。',
+       '<b>(a) 掩護性買權（covered call）</b>：K 以上變水平 → 形狀和「賣 put」一樣。' + fig([[35, -12], [50, 3], [70, 3]], [[50, 3, 'K']], '(a) 利潤', { xmin: 30, sx: 6, sy: 4 }),
+       '<b>(b)</b>：K 以下斜率 2，K 以上斜率 1，一路往右上，只是過了 K 變緩。' + fig([[43, -11], [50, 3], [62, 15]], [[50, 3, 'K']], '(b) 利潤', { xmin: 30, sx: 6, sy: 4 }),
+       '<b>(c)</b>：K 以下 +1、K 以上 −1 → 倒 V 字（帳篷），在 K 賺最多。' + fig([[35, -9], [50, 6], [65, -9]], [[50, 6, 'K']], '(c) 利潤', { xmin: 30, sx: 6, sy: 4 }),
+       '<b>(d)</b>：K 以下 +1、K 以上 −3 → 也是倒 V，但右邊掉得很快（股價大漲虧很兇）。' + fig([[35, -3], [50, 12], [59, -15]], [[50, 12, 'K']], '(d) 利潤', { xmin: 30, sx: 6, sy: 4 })],
+      '轉折點都在 K（= S<sub>0</sub>）。K 左邊斜率 = 股數，右邊斜率 = 股數 − 賣出 call 數：(a) +1 → 0（像賣 put）；(b) +2 → +1；(c) +1 → −1（倒 V）；(d) +1 → −3（倒 V、右邊很陡）。在 K 的利潤分別是 c、c、2c、4c。',
+      'In each case the kink is at K = S0. To the left of K the slope equals the number of shares; to the right it equals the number of shares minus the number of calls sold. (a) Slope +1 then 0 — the same shape as a short put. (b) Slope +2 then +1. (c) Slope +1 then −1, an inverted V. (d) Slope +1 then −3, an inverted V that falls steeply. The profit at ST = K is c, c, 2c and 4c respectively, where c is the call price.')
   );
 })();
 // ===== CFA 特區：考試介紹、十大科目、報名費用、日程、讀書計畫、小測驗 =====
