@@ -1,4 +1,4 @@
-// ===== 衍金 期末：老師勾選的習題（11 版）Ch10–12 詳解。題目用自己的話改寫，數字和原題相同 =====
+// ===== 衍金 期末：老師勾選的習題（11 版）Ch10–13 詳解。題目用自己的話改寫，數字和原題相同 =====
 (() => {
   const X = (id, u, src, q, qEn, steps, ans, ansEn) => ({ id, u, src, lvl: '課本', q, qEn, steps, ans, ansEn });
   // 到期利潤圖：pts 是 [股價, 利潤] 的折線，marks 是要標的點
@@ -11,6 +11,15 @@
   // 損益表
   const tbl = (head, rows) => { const c = 'style="border:1px solid var(--hair);padding:3px 8px;text-align:center"'; return `<table><tr>${head.map(h => `<th ${c}>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td ${c}>${x}</td>`).join('')}</tr>`).join('')}</table>`; };
   const ST_ = 'S<sub>T</sub>';
+  // 二元樹：lv = [[根], [上, 下], [上上, 上下, 下下]]，每個節點兩行字（股價、選擇權價值）
+  const tree = lv => {
+    const W = 300, n = lv.length, H = n > 2 ? 190 : 130, gx = (W - 90) / (n - 1);
+    const pos = (i, j) => [40 + i * gx, H / 2 + (j - i / 2) * (H - 50) / Math.max(n - 1, 1)];
+    let s = '';
+    lv.forEach((col, i) => col.forEach((_, j) => { if (i < n - 1) [j, j + 1].forEach(k => { const [a, b] = pos(i, j), [c, d] = pos(i + 1, k); s += `<line x1="${a + 26}" y1="${b}" x2="${c - 26}" y2="${d}" stroke="currentColor" stroke-width="1"/>`; }); }));
+    lv.forEach((col, i) => col.forEach(([t1, t2], j) => { const [x, y] = pos(i, j); s += `<rect x="${x - 26}" y="${y - 17}" width="52" height="34" rx="7" fill="none" stroke="var(--acc)" stroke-width="2"/><text x="${x}" y="${y - 2}" font-size="11" text-anchor="middle" fill="currentColor">${t1}</text><text x="${x}" y="${y + 12}" font-size="11" text-anchor="middle" font-weight="700" fill="currentColor">${t2}</text>`; }));
+    return `<svg viewBox="0 0 ${W} ${H}" width="300" style="max-width:100%;display:block;margin:6px 0" aria-hidden="true">${s}</svg>`;
+  };
   DATA.deriv.problems.push(
     // ---------------- Ch10 ----------------
     X('h10_2', 'ch10', '10.2', '投資人<b>賣出</b>一個歐式買權，收到權利金 $4。股價 $47、履約價 $50。什麼情況下投資人會賺錢？什麼情況下選擇權會被履約？畫出到期時投資人利潤和股價的關係圖。',
@@ -146,6 +155,54 @@
        '<b>(c)</b>：K 以下 +1、K 以上 −1 → 倒 V 字（帳篷），在 K 賺最多。' + fig([[35, -9], [50, 6], [65, -9]], [[50, 6, 'K']], '(c) 利潤', { xmin: 30, sx: 6, sy: 4 }),
        '<b>(d)</b>：K 以下 +1、K 以上 −3 → 也是倒 V，但右邊掉得很快（股價大漲虧很兇）。' + fig([[35, -3], [50, 12], [59, -15]], [[50, 12, 'K']], '(d) 利潤', { xmin: 30, sx: 6, sy: 4 })],
       '轉折點都在 K（= S<sub>0</sub>）。K 左邊斜率 = 股數，右邊斜率 = 股數 − 賣出 call 數：(a) +1 → 0（像賣 put）；(b) +2 → +1；(c) +1 → −1（倒 V）；(d) +1 → −3（倒 V、右邊很陡）。在 K 的利潤分別是 c、c、2c、4c。',
-      'In each case the kink is at K = S0. To the left of K the slope equals the number of shares; to the right it equals the number of shares minus the number of calls sold. (a) Slope +1 then 0 — the same shape as a short put. (b) Slope +2 then +1. (c) Slope +1 then −1, an inverted V. (d) Slope +1 then −3, an inverted V that falls steeply. The profit at ST = K is c, c, 2c and 4c respectively, where c is the call price.')
+      'In each case the kink is at K = S0. To the left of K the slope equals the number of shares; to the right it equals the number of shares minus the number of calls sold. (a) Slope +1 then 0 — the same shape as a short put. (b) Slope +2 then +1. (c) Slope +1 then −1, an inverted V. (d) Slope +1 then −3, an inverted V that falls steeply. The profit at ST = K is c, c, 2c and 4c respectively, where c is the call price.'),
+    // ---------------- Ch13 ----------------
+    X('h13_1', 'ch13', '13.1', '股價現在 $100。接下來兩個 6 個月，每一期股價不是漲 10% 就是跌 10%。無風險利率年利 8%（連續複利）。履約價 $100、1 年後到期的歐式買權值多少？',
+      'A stock price is currently $100. Over each of the next two 6-month periods it is expected to go up by 10% or down by 10%. The risk-free interest rate is 8% per annum with continuous compounding. What is the value of a 1-year European call option with a strike price of $100?',
+      ['<b>二元樹三步驟</b>：① 畫股價樹 ② 算風險中立機率 p ③ 從最後一期往回折現。',
+       '<b>參數</b>：u = 1.1、d = 0.9、每一期 Δt = 0.5 年、r = 0.08。',
+       '<b>算 p</b>：p = (e<sup>rΔt</sup> − d) / (u − d) = (e<sup>0.04</sup> − 0.9) / (1.1 − 0.9) = (1.0408 − 0.9) / 0.2 = <b>0.7041</b>。<br>直覺：在風險中立世界，股票的期望報酬剛好是無風險利率，p 就是讓這件事成立的機率。',
+       '<b>股價樹和到期 payoff</b>：上上 100×1.1×1.1 = 121 → max(121 − 100, 0) = 21；上下 99 → 0；下下 81 → 0。' + tree([[['100', '9.61']], [['110', '14.21'], ['90', '0']], [['121', '21'], ['99', '0'], ['81', '0']]]) + '（每格上面是股價、下面粗體是 call 的價值）',
+       '<b>往回折現</b>：只有「上上」有錢，走到那裡的機率是 p²。<br>c = e<sup>−0.08×1</sup> × p² × 21 = 0.9231 × 0.4957 × 21 = <b>9.61</b>。<br>（也可以一期一期退：上節點 = e<sup>−0.04</sup>(0.7041×21) = 14.21，根節點 = e<sup>−0.04</sup>(0.7041×14.21) = 9.61）'],
+      'p = (e<sup>0.04</sup> − 0.9)/0.2 = 0.7041；只有 S = 121 時 payoff = 21 → c = e<sup>−0.08</sup> × 0.7041² × 21 = <b>$9.61</b>。',
+      'u = 1.1, d = 0.9, Δt = 0.5, r = 0.08, so p = (e^(0.08×0.5) − 0.9)/(1.1 − 0.9) = 0.7041. The stock price can reach 121, 99 or 81 after one year, giving call payoffs of 21, 0 and 0. The value of the call is e^(−0.08×1) × 0.7041² × 21 = 9.61.'),
+    X('h13_2', 'ch13', '13.2', '沿用 13.1 的情境，履約價 $100、1 年期的歐式賣權值多少？驗證買權和賣權價格符合買賣權平價。',
+      'For the situation considered in Problem 13.1, what is the value of a 1-year European put option with a strike price of $100? Verify that the European call and European put prices satisfy put–call parity.',
+      ['<b>同一棵樹、同一個 p = 0.7041</b>，只是 payoff 換成 put：max(100 − S<sub>T</sub>, 0)。',
+       '<b>到期 payoff</b>：121 → 0；99 → 1；81 → 19。' + tree([[['100', '1.92']], [['110', '0.28'], ['90', '6.08']], [['121', '0'], ['99', '1'], ['81', '19']]]),
+       '<b>每條路的機率</b>：上上 p²；上下（兩種走法）2p(1 − p) = 0.4167；下下 (1 − p)² = 0.0876。',
+       '<b>折現</b>：p = e<sup>−0.08</sup> × [0.4167 × 1 + 0.0876 × 19] = 0.9231 × 2.0808 = <b>1.92</b>。',
+       '<b>驗證平價 c + Ke<sup>−rT</sup> = p + S<sub>0</sub></b>：<br>左邊 9.61 + 100e<sup>−0.08</sup> = 9.61 + 92.31 = 101.92<br>右邊 1.92 + 100 = 101.92 ✓'],
+      'p = e<sup>−0.08</sup>[2(0.7041)(0.2959)×1 + 0.2959²×19] = <b>$1.92</b>。平價：9.61 + 100e<sup>−0.08</sup> = 101.92 = 1.92 + 100 ✓',
+      'The put payoffs are 0, 1 and 19. Its value is e^(−0.08×1)[2 × 0.7041 × 0.2959 × 1 + 0.2959² × 19] = 1.92. Put–call parity holds: c + Ke^(−rT) = 9.61 + 100e^(−0.08) = 101.92 and p + S0 = 1.92 + 100 = 101.92.'),
+    X('h13_6', 'ch13', '13.6', '股價現在 $40，3 個月後不是 $45 就是 $35。無風險利率年利 8%，<b>每季複利</b>。履約價 $40、3 個月期的歐式賣權值多少？用無套利法和風險中立法各算一次，驗證答案一樣。',
+      'A stock price is currently $40. It is known that at the end of 3 months it will be either $45 or $35. The risk-free rate of interest with quarterly compounding is 8% per annum. Calculate the value of a 3-month European put option on the stock with an exercise price of $40. Verify that no-arbitrage arguments and risk-neutral valuation arguments give the same answers.',
+      ['<b>陷阱：每季複利</b>，不是連續複利！一季的成長倍數 = 1 + 0.08/4 = <b>1.02</b>，折現就除以 1.02（不用 e）。',
+       '<b>到期 payoff</b>：漲到 45 → put 沒價值 0；跌到 35 → 40 − 35 = 5。' + tree([[['40', '2.06']], [['45', '0'], ['35', '5']]]),
+       '<b>方法一：無套利（建一個沒風險的組合）</b><br>買 Δ 股＋買 1 個 put，讓兩種情況價值一樣：<br>45Δ + 0 = 35Δ + 5 → Δ = <b>0.5</b><br>到期組合一定值 45 × 0.5 = 22.5，沒風險 → 現值 22.5 / 1.02 = 22.06<br>現在組合成本 = 40 × 0.5 + p = 22.06 → p = <b>2.06</b>',
+       '<b>方法二：風險中立</b><br>u = 45/40 = 1.125、d = 35/40 = 0.875<br>p<sub>up</sub> = (1.02 − 0.875) / (1.125 − 0.875) = 0.145 / 0.25 = <b>0.58</b><br>put = [0.58 × 0 + 0.42 × 5] / 1.02 = 2.1 / 1.02 = <b>2.06</b>',
+       '<b>兩個方法答案一樣</b>，因為風險中立機率本來就是從「無套利」推出來的。'],
+      '無套利：Δ = 0.5，組合到期值 22.5 → 現值 22.5/1.02 = 22.06 → p = 22.06 − 20 = <b>$2.06</b>。風險中立：機率 = (1.02 − 0.875)/0.25 = 0.58 → p = 0.42×5/1.02 = <b>$2.06</b>，兩者相同。',
+      'No-arbitrage: consider a portfolio of one put and Δ shares. It is riskless when 45Δ = 35Δ + 5, i.e. Δ = 0.5. The portfolio is then worth 22.5 in 3 months, so its value today is 22.5/1.02 = 22.059. Since 40 × 0.5 + p = 22.059, p = 2.06. Risk-neutral valuation: u = 1.125, d = 0.875, and the risk-neutral probability of an up move is (1.02 − 0.875)/(1.125 − 0.875) = 0.58. The value of the put is (0.42 × 5)/1.02 = 2.06. Both methods give the same answer.'),
+    X('h13_8', 'ch13', '13.8', '（13.7 的情境：股價 $50，接下來兩個 3 個月，每期漲 6% 或跌 5%，無風險利率年利 5% 連續複利。）履約價 $51、6 個月期的歐式賣權值多少？驗證買權（13.7 的答案）和賣權符合平價。如果這個 put 是美式的，樹上有沒有哪個節點應該提早履約？',
+      'A stock price is currently $50. Over each of the next two 3-month periods it is expected to go up by 6% or down by 5%. The risk-free interest rate is 5% per annum with continuous compounding. What is the value of a 6-month European put option with a strike price of $51? Verify that the European call and European put prices satisfy put–call parity. If the put option were American, would it ever be optimal to exercise it early at any of the nodes on the tree?',
+      ['<b>參數</b>：u = 1.06、d = 0.95、Δt = 0.25、r = 0.05。<br>p = (e<sup>0.0125</sup> − 0.95) / (1.06 − 0.95) = (1.01258 − 0.95) / 0.11 = <b>0.5689</b>，1 − p = 0.4311。',
+       '<b>股價樹</b>：上 53、下 47.5；到期 56.18、50.35、45.125。<br><b>put payoff</b>（K = 51）：0、0.65、5.875。',
+       '<b>歐式 put</b>：p = e<sup>−0.05×0.5</sup> × [2(0.5689)(0.4311) × 0.65 + 0.4311² × 5.875] = 0.9753 × [0.3188 + 1.0919] = <b>1.376</b>。',
+       '<b>先算 13.7 的 call</b>（平價要用）：只有 56.18 有錢，payoff 5.18 → c = e<sup>−0.025</sup> × 0.5689² × 5.18 = <b>1.635</b>。',
+       '<b>驗證平價</b>：c + Ke<sup>−rT</sup> = 1.635 + 51e<sup>−0.025</sup> = 1.635 + 49.741 = 51.376；p + S<sub>0</sub> = 1.376 + 50 = 51.376 ✓',
+       '<b>美式：每個節點比「繼續持有」vs「現在履約」</b><br>上節點（S = 53）：履約拿 max(51 − 53, 0) = 0；繼續持有 = e<sup>−0.0125</sup>(0.5689×0 + 0.4311×0.65) = 0.277 → 不履約。<br>下節點（S = 47.5）：履約拿 51 − 47.5 = <b>3.5</b>；繼續持有 = e<sup>−0.0125</sup>(0.5689×0.65 + 0.4311×5.875) = <b>2.866</b> → 3.5 &gt; 2.866，<b>應該提早履約</b>！',
+       '<b>美式 put 的樹</b>（下節點換成 3.5 再往回退）：' + tree([[['50', '1.65']], [['53', '0.28'], ['47.5', '3.5 履約']], [['56.18', '0'], ['50.35', '0.65'], ['45.13', '5.875']]]) + '根節點 = e<sup>−0.0125</sup>(0.5689×0.277 + 0.4311×3.5) = 1.65（&gt; 現在履約的 1，所以一開始不履約）。'],
+      '歐式 put = <b>$1.376</b>；平價：1.635 + 51e<sup>−0.025</sup> = 51.376 = 1.376 + 50 ✓。美式時，<b>在下節點（S = 47.5）應該提早履約</b>：立刻履約拿 3.5 &gt; 繼續持有 2.866（美式 put 價值約 1.65）。',
+      'With u = 1.06, d = 0.95, the risk-neutral probability is p = (e^(0.05×0.25) − 0.95)/(1.06 − 0.95) = 0.5689. The final stock prices are 56.18, 50.35 and 45.125, with put payoffs 0, 0.65 and 5.875. The value of the European put is e^(−0.05×0.5)[2 × 0.5689 × 0.4311 × 0.65 + 0.4311² × 5.875] = 1.376. Put–call parity: c + Ke^(−rT) = 1.635 + 51e^(−0.025) = 51.376 and p + S0 = 1.376 + 50 = 51.376. For an American put, at the lower node (S = 47.5) the value of continuing is 2.866 while immediate exercise gives 3.5, so early exercise is optimal there. It is not optimal at the upper node or at the initial node.'),
+    X('h13_9', 'ch13', '13.9', '股價現在 $25，2 個月後不是 $23 就是 $27。無風險利率年利 10%（連續複利）。有一個衍生性商品在 2 個月後支付 S<sub>T</sub>²（到期股價的平方），它現在值多少？',
+      'A stock price is currently $25. It is known that at the end of 2 months it will be either $23 or $27. The risk-free interest rate is 10% per annum with continuous compounding. Suppose ST is the stock price at the end of 2 months. What is the value of a derivative that pays off ST² at this time?',
+      ['<b>別被奇怪的 payoff 嚇到</b>：二元樹對<b>任何</b> payoff 都一樣算——先寫出兩種情況拿多少錢，再用 p 加權折現。',
+       '<b>到期 payoff</b>：27² = <b>729</b>；23² = <b>529</b>。' + tree([[['25', '639.26']], [['27', '729'], ['23', '529']]]),
+       '<b>算 p</b>：u = 27/25 = 1.08、d = 23/25 = 0.92、Δt = 2/12。<br>p = (e<sup>0.1×2/12</sup> − 0.92) / (1.08 − 0.92) = (1.01681 − 0.92) / 0.16 = <b>0.6050</b>。',
+       '<b>折現</b>：f = e<sup>−0.1×2/12</sup> × [0.6050 × 729 + 0.3950 × 529] = 0.98347 × 650.01 = <b>639.26</b>。',
+       '<b>用無套利法驗算</b>：賣 1 個衍生品＋買 Δ 股，Δ = (729 − 529)/(27 − 23) = 50。到期組合 = 50×27 − 729 = 50×23 − 529 = 621（沒風險）→ 現值 621e<sup>−1/60</sup> = 610.74。<br>50 × 25 − f = 610.74 → f = <b>639.26</b> ✓'],
+      'payoff 729（S=27）或 529（S=23）；p = (e<sup>0.1/6</sup> − 0.92)/0.16 = 0.6050 → f = e<sup>−0.1/6</sup>(0.6050×729 + 0.3950×529) = <b>$639.26</b>。',
+      'At the end of two months the derivative pays 729 if the stock price is 27 and 529 if it is 23. With u = 1.08 and d = 0.92, the risk-neutral probability of an up move is p = (e^(0.1×2/12) − 0.92)/(1.08 − 0.92) = 0.6050. The value of the derivative is e^(−0.1×2/12)[0.6050 × 729 + 0.3950 × 529] = 639.26.')
   );
 })();
